@@ -1248,6 +1248,17 @@ function doImport() {
       if (e.name && e.oklad) newFromCurrentMap[e.name] = e;
     });
   });
+  // Нові працівники, заведені в коді (data.json зашифрований). Після «Зберегти на сервер»
+  // запис з data.json має пріоритет над цим списком.
+  const NEW_EMPLOYEES = [
+    {from: '2026-11', name: 'Тунік Тетяна Дмитрівна',       dept: 'Цех цукерок', posada: 'Цукерник',  oform: 'ЦПХ', oklad: 17500, oklad_obr: 18420},
+    {from: '2026-11', name: 'Мурадов Максат Даанатарович', dept: 'Цех цукерок', posada: 'Вантажник', oform: '',    oklad: 17500, oklad_obr: 17500}, // тільки ф2
+  ];
+  NEW_EMPLOYEES.forEach(n => {
+    if (monthKey < n.from || newFromCurrentMap[n.name]) return;
+    const {from, ...e} = n;
+    newFromCurrentMap[n.name] = e;
+  });
   Object.values(newFromCurrentMap).forEach(e => {
     // Додаємо тільки якщо НЕ було в квітні взагалі (справді нові, не відфільтровані)
     if (!e.name || !e.oklad) return;
