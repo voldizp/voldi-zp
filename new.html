@@ -1,0 +1,2364 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ЗП Волді — ТзОВ «ТВК «ВОЛДІ»»</title>
+<link rel="icon" href="logo.png">
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>:root{--bg:#f2f1ed;--sf:#fff;--sf2:#f7f6f2;--bd:rgba(0,0,0,.09);--bd2:rgba(0,0,0,.16);--tx:#1a1a18;--tx2:#5a5a55;--tx3:#9a9a94;--ac:#2d5a3d;--acb:#e8f0eb;--act:#1e4029;--gn:#1e6b3a;--gnb:#eaf4ee;--rd:#a02020;--rdb:#fdf0f0;--or:#b85c00;--orb:#fff3e8;--bl:#1a4a8a;--blb:#e8f0fa;--r:10px;--rs:6px}*{box-sizing:border-box;margin:0;padding:0}body{font-family:-apple-system,'Helvetica Neue',Arial,sans-serif;background:var(--bg);color:var(--tx);min-height:100vh}.hdr{background:var(--ac);color:#fff;padding:1.1rem 1.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.hdr h1{font-size:19px;font-weight:700;font-family:Georgia,serif;flex:1}.month-sel{height:34px;font-size:13px;padding:0 10px;border:none;border-radius:var(--rs);background:rgba(255,255,255,.2);color:#fff;outline:none;cursor:pointer;min-width:150px}.month-sel option{color:var(--tx);background:var(--sf)}.upload-btn{height:34px;padding:0 14px;font-size:13px;border:1.5px solid rgba(255,255,255,.4);border-radius:var(--rs);background:rgba(255,255,255,.15);color:#fff;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}.upload-btn:hover{background:rgba(255,255,255,.25)}.sbar{background:var(--sf);border-bottom:1px solid var(--bd);padding:.65rem 1.5rem;display:flex;gap:10px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:100;box-shadow:0 1px 4px rgba(0,0,0,.06)}.sw{position:relative;flex:1;min-width:200px;max-width:380px}.sw input{width:100%;height:38px;font-size:14px;padding:0 12px 0 36px;border:1.5px solid var(--bd2);border-radius:var(--r);background:var(--sf2);color:var(--tx);outline:none}.sw input:focus{border-color:var(--ac);background:#fff}.si{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--tx3);font-size:15px}.dsel{height:38px;font-size:13px;padding:0 10px;border:1.5px solid var(--bd2);border-radius:var(--r);background:var(--sf2);color:var(--tx);outline:none;cursor:pointer}.rc{font-size:12px;color:var(--tx3);margin-left:auto}.tab-btn{height:38px;padding:0 14px;font-size:13px;border:1.5px solid var(--bd2);border-radius:var(--r);background:var(--sf2);color:var(--tx);cursor:pointer;white-space:nowrap}.tab-btn:hover{background:var(--acb);border-color:var(--ac)}.tab-btn.active{background:var(--ac);color:#fff;border-color:var(--ac)}.drop{position:absolute;top:calc(100% + 4px);left:0;right:0;background:var(--sf);border:1.5px solid var(--bd2);border-radius:var(--r);box-shadow:0 8px 24px rgba(0,0,0,.12);max-height:280px;overflow-y:auto;z-index:200;display:none}.drop.open{display:block}.di{padding:8px 12px;cursor:pointer;display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--bd);font-size:13px}.di:last-child{border-bottom:none}.di:hover,.di.sel{background:var(--acb)}.hi{background:#fff0b0;border-radius:2px}.main{padding:1.25rem 1.5rem;max-width:1200px;margin:0 auto}.empty{text-align:center;padding:4rem 2rem;color:var(--tx3)}.empty .eic{font-size:48px;margin-bottom:1rem;opacity:.35}.empty h2{font-size:17px;color:var(--tx2);margin-bottom:.4rem}.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:300;display:flex;align-items:center;justify-content:center}.modal{background:var(--sf);border-radius:var(--r);padding:1.5rem;width:90%;box-shadow:0 16px 48px rgba(0,0,0,.2)}.modal h2{font-size:17px;font-weight:700;margin-bottom:1rem;font-family:Georgia,serif}.month-input-row{display:flex;gap:8px;align-items:center;margin-bottom:1rem}.month-input-row label{font-size:13px;font-weight:600;color:var(--tx2);white-space:nowrap}.month-input-row input[type=month]{height:36px;font-size:13px;padding:0 10px;border:1.5px solid var(--bd2);border-radius:var(--rs);background:var(--sf2);color:var(--tx);outline:none;flex:1}.modal-btns{display:flex;gap:8px;justify-content:flex-end;margin-top:1.25rem;border-top:1px solid var(--bd);padding-top:1rem}.btn-cancel{height:36px;padding:0 16px;font-size:13px;border:1.5px solid var(--bd2);border-radius:var(--rs);background:transparent;color:var(--tx2);cursor:pointer}.btn-cancel:hover{background:var(--sf2)}.btn-import{height:36px;padding:0 20px;font-size:13px;border:none;border-radius:var(--rs);background:var(--ac);color:#fff;cursor:pointer;font-weight:600}.btn-import:hover{background:#245030}.btn-import:disabled{opacity:.4;cursor:not-allowed}.progress{display:none;margin-top:.75rem}.progress-bar{height:4px;background:var(--bd2);border-radius:2px;overflow:hidden}.progress-fill{height:100%;background:var(--ac);border-radius:2px;transition:width .3s}.progress-text{font-size:12px;color:var(--tx3);margin-top:4px}.card{background:var(--sf);border-radius:var(--r);border:1px solid var(--bd);overflow:hidden;animation:fi .18s ease}@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}.ctop{background:var(--ac);color:#fff;padding:1rem 1.5rem;display:flex;align-items:center;gap:1rem;flex-wrap:wrap}.av{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;flex-shrink:0}.ctop h2{font-size:16px;font-weight:700;line-height:1.2;font-family:Georgia,serif}.ctop .sub{font-size:12px;opacity:.8;margin-top:2px}.bdgs{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap;justify-content:flex-end}.bdg{font-size:11px;padding:2px 8px;border-radius:20px;background:rgba(255,255,255,.18);color:#fff;white-space:nowrap}.sums{display:grid;grid-template-columns:repeat(5,1fr);border-bottom:1px solid var(--bd)}.sc{padding:.85rem 1.25rem;border-right:1px solid var(--bd)}.sc:last-child{border-right:none}.sl{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx3);margin-bottom:4px}.sv{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}.sv.g{color:var(--gn)}.sv.r{color:var(--rd)}.sv.b{color:var(--bl)}.ss{font-size:11px;color:var(--tx3);margin-top:2px}.sec{padding:.85rem 1.5rem;border-top:1px solid var(--bd)}.sec-t{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--tx3);margin-bottom:.65rem;padding-bottom:.5rem;border-bottom:1px solid var(--bd);font-weight:600}.rows{display:flex;flex-direction:column}.row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--bd);font-size:13px}.row:last-child{border-bottom:none}.row .rl{color:var(--tx2)}.row .rv{font-weight:600;font-variant-numeric:tabular-nums}.row .rv.pos{color:var(--gn)}.row .rv.neg{color:var(--rd)}.row .rv.mut{color:var(--tx3);font-weight:400}.rtot{background:var(--sf2);margin:0 -1.5rem;padding:7px 1.5rem;border-top:1px solid var(--bd);border-bottom:1px solid var(--bd);font-size:14px;font-weight:700;display:flex;justify-content:space-between}.dept-wrap{overflow-x:auto;margin-bottom:1.5rem}.dept-table{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}.dept-table thead th{font-size:10px;font-weight:600;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em;padding:6px 8px;border-bottom:2px solid var(--bd2);background:var(--sf2);text-align:right;position:sticky;top:0;z-index:2;white-space:nowrap}.dept-table thead th:first-child{text-align:left;width:120px}.dept-table thead th:nth-child(2){text-align:left;width:160px}.dept-table tbody tr{border-bottom:1px solid var(--bd);cursor:pointer;transition:background .1s}.dept-table tbody tr:hover{background:var(--acb)}.dept-table tbody td{padding:6px 8px;text-align:right;font-variant-numeric:tabular-nums;color:var(--tx);white-space:nowrap}.dept-table tbody td:first-child,.dept-table tbody td:nth-child(2){text-align:left;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dept-table tfoot tr{border-top:2px solid var(--bd2);background:var(--sf2);font-weight:700}.dept-table tfoot td{padding:7px 8px;text-align:right;font-variant-numeric:tabular-nums}.dept-table tfoot td:first-child,.dept-table tfoot td:nth-child(2){text-align:left}.dept-table tbody td.neg{color:var(--rd)}.dept-table tbody td.pos{color:var(--gn)}.dept-table tbody td.mut{color:var(--tx3)}.dept-table tfoot td.neg{color:var(--rd)}.dept-table tfoot td.pos{color:var(--gn)}.zv-wrap{overflow-x:auto}.zv-table{width:100%;border-collapse:collapse;font-size:13px}.zv-table th{font-size:11px;font-weight:600;color:var(--tx3);text-transform:uppercase;letter-spacing:.04em;padding:8px 12px;border-bottom:2px solid var(--bd2);background:var(--sf2);text-align:right;white-space:nowrap}.zv-table th:nth-child(1),.zv-table th:nth-child(2){text-align:left}.zv-table td{padding:9px 12px;border-bottom:1px solid var(--bd);text-align:right;font-variant-numeric:tabular-nums}.zv-table td:nth-child(1){text-align:center;color:var(--tx3);font-size:12px;width:36px}.zv-table td:nth-child(2){text-align:left;font-weight:600}.zv-table tr:hover td{background:var(--acb)}.zv-table .zv-tot{background:var(--sf2);font-weight:700;border-top:2px solid var(--bd2)}.zv-table .zv-tot td{padding:10px 12px}.zv-f1{color:var(--rd);font-weight:600}.zv-f2{color:var(--gn);font-weight:600}.zv-header{background:var(--ac);color:#fff;border-radius:var(--r) var(--r) 0 0;padding:1rem 1.5rem}.zv-header h2{font-size:17px;font-weight:700;font-family:Georgia,serif}.zv-header p{font-size:12px;opacity:.75;margin-top:3px}.zv-card{background:var(--sf);border-radius:var(--r);border:1px solid var(--bd);overflow:hidden;margin-bottom:1.5rem}.zv-summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border-bottom:1px solid var(--bd)}.zv-sc{padding:.85rem 1.25rem;border-right:1px solid var(--bd)}.zv-sc:last-child{border-right:none}.zv-sl{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx3);margin-bottom:4px}.zv-sv{font-size:17px;font-weight:700;font-variant-numeric:tabular-nums}.zv-sv.r{color:var(--rd)}.zv-sv.g{color:var(--gn)}.zv-sv.b{color:var(--bl)}.gotivka-box{margin:0 0 1rem;background:var(--gnb);border:1.5px solid rgba(30,107,58,.25);border-radius:var(--r);padding:1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}.gotivka-box .gb-label{font-size:12px;color:var(--gn);text-transform:uppercase;letter-spacing:.06em;font-weight:600}.gotivka-box .gb-val{font-size:28px;font-weight:700;color:var(--gn);font-variant-numeric:tabular-nums}.gotivka-box .gb-sub{font-size:11px;color:var(--gn);opacity:.7;margin-top:2px}.notes-section{padding:1rem 1.5rem;border-top:1px solid var(--bd)}.notes-section h4{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--tx3);margin-bottom:.65rem;font-weight:600}.notes-area{width:100%;min-height:72px;font-size:13px;font-family:sans-serif;padding:.6rem .8rem;border:1.5px solid var(--bd2);border-radius:var(--rs);background:var(--sf2);color:var(--tx);resize:vertical;outline:none;line-height:1.5}.notes-area:focus{border-color:var(--ac);background:#fff}.approval-row{display:flex;align-items:center;gap:.75rem;margin-top:.65rem;flex-wrap:wrap}.btn-approve{height:34px;padding:0 16px;font-size:13px;border:none;border-radius:var(--rs);background:var(--ac);color:#fff;cursor:pointer;font-weight:600}.btn-approve:hover{background:#1e4029}.btn-unapprove{height:28px;padding:0 10px;font-size:11px;border:1px solid var(--bd2);border-radius:var(--rs);background:transparent;color:var(--tx3);cursor:pointer}.dept-note-area{width:100%;min-height:48px;font-size:12px;font-family:sans-serif;padding:.4rem .6rem;border:1.5px solid var(--bd2);border-radius:var(--rs);background:var(--sf2);color:var(--tx);resize:none;outline:none}.toast{position:fixed;bottom:1.5rem;right:1.5rem;background:var(--tx);color:#fff;padding:.65rem 1.1rem;border-radius:var(--rs);font-size:13px;z-index:400;display:none}.toast.show{display:block}.toast.ok{background:var(--gn)}.toast.err{background:var(--rd)}
+.dept-title-row{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.5rem;flex-wrap:wrap}
+.dept-title-row h2{font-size:17px;font-weight:700;font-family:Georgia,serif;color:var(--tx)}
+.dept-totals{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center}
+.dt-chip{background:var(--sf2);border:1px solid var(--bd);border-radius:var(--rs);padding:.45rem .85rem;min-width:120px}
+.dtl{font-size:10px;text-transform:uppercase;letter-spacing:.05em;color:var(--tx3);margin-bottom:2px}
+.dtv{font-size:16px;font-weight:700;font-variant-numeric:tabular-nums}
+.dtv.b{color:var(--bl)}.dtv.g{color:var(--gn)}.dtv.o{color:var(--or)}.dtv.r{color:var(--rd)}
+@media(max-width:700px){.hdr,.sbar,.main{padding-left:1rem;padding-right:1rem}.sums{grid-template-columns:1fr 1fr}.dept-title-row{flex-direction:column;align-items:flex-start}.dept-totals{width:100%}}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root{--bg:#FAF6EF;--sf:#fff;--sf2:#F8F2E8;--bd:#EDE5D8;--bd2:#D9C9B2;--tx:#2B1A10;--tx2:#5E4C3C;--tx3:#8A7563;--ac:#4C1A02;--acb:#F5E6C8;--act:#3A1400;--gn:#1E6B3A;--gnb:#E6F2EA;--rd:#A52A1A;--rdb:#FDECEA;--or:#B85C00;--orb:#FFF4D6;--bl:#1D4E89;--blb:#E8F0FA;--yl:#F5C400;--r:12px;--rs:8px}
+body{font-family:Inter,-apple-system,'Helvetica Neue',Arial,sans-serif;background:var(--bg)}
+.hdr{background:var(--ac);padding:10px 24px;gap:14px}
+.hdr .brand{display:flex;align-items:center;gap:12px;flex:1;min-width:200px}
+.hdr .brand img{width:46px;height:46px;object-fit:contain}
+.hdr .brand b{display:block;font-family:Manrope,Inter,sans-serif;font-weight:800;font-size:19px;color:#FFF7E6;line-height:1.1}
+.hdr .brand small{display:block;font-size:12px;color:#E9D3B4}
+.month-sel{height:38px;border-radius:var(--rs);background:#5E2508;color:#FFF7E6;border:1px solid rgba(255,255,255,.2);font:500 14px Inter,sans-serif}
+.upload-btn{height:38px;border-radius:var(--rs);font:500 14px Inter,sans-serif;border:1px solid rgba(255,255,255,.3);background:transparent;color:#FFF7E6}
+.upload-btn:hover{background:rgba(255,255,255,.12)}
+.upload-btn.save{background:var(--yl);color:var(--act);border:none;font-weight:700}
+.upload-btn.save:hover{background:#FFD21F}
+.sbar{padding:10px 24px;box-shadow:none}
+.sw input,.dsel,.tab-btn{border-radius:var(--rs);border:1px solid var(--bd2);background:#fff;font-family:Inter,sans-serif}
+.tab-btn.active{background:var(--ac);border-color:var(--ac)}
+.main{max-width:1320px;padding:20px 24px}
+.card,.zv-card{border-radius:14px;border-color:var(--bd)}
+.ctop,.zv-header{background:var(--ac)}
+.ctop h2,.zv-header h2,.modal h2,.dept-title-row h2{font-family:Manrope,Inter,sans-serif;font-weight:800}
+.dept-title-row h2{font-size:24px}
+.dt-chip{background:#fff;border-radius:10px;padding:.6rem 1rem}
+.dtv{font-size:18px}
+.dept-wrap{background:#fff;border:1px solid var(--bd);border-radius:12px}
+.dept-table{font-size:13px}
+.dept-table thead th{background:#F6EFE3;color:#6B5A4A;padding:10px;border-bottom:1px solid var(--bd)}
+.dept-table tbody td{padding:9px 10px}
+.dept-table tbody tr{border-bottom:1px solid #F0E8DC}
+.dept-table tbody tr:hover{background:#FFFBF2}
+.dept-table tfoot tr{background:#FBF4E6;border-top:1px solid var(--bd2)}
+.zv-table tr:hover td{background:#FFFBF2}
+.gotivka-box{background:var(--orb);border-color:#F0D48A}
+.gotivka-box .gb-label,.gotivka-box .gb-val,.gotivka-box .gb-sub{color:var(--act)}
+.btn-import,.btn-approve{background:var(--ac)}
+.btn-import:hover,.btn-approve:hover{background:#2E1001}
+.toast{border-radius:var(--rs)}
+button.back{height:38px;padding:0 14px;border-radius:var(--rs);border:1px solid var(--bd2);background:#fff;color:var(--ac);font:600 14px Inter,sans-serif;cursor:pointer;margin:0 8px 12px 0}
+.ps-bg{position:fixed;inset:0;background:rgba(30,12,2,.55);z-index:500;display:flex;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 12px}
+.ps-wrap{width:100%;max-width:560px;display:flex;flex-direction:column;gap:12px}
+.ps-bar{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.ps-bar button{height:40px;padding:0 14px;border-radius:var(--rs);font:600 14px Inter,sans-serif;cursor:pointer;border:1px solid var(--bd2);background:#fff;color:var(--ac)}
+.ps-bar button.pri{background:var(--yl);border:none;color:var(--act)}
+.ps{background:#fff;border-radius:16px;overflow:hidden;font-family:Inter,sans-serif;color:#2B1A10}
+.ps-top{background:#4C1A02;color:#FFF7E6;padding:18px 22px;display:flex;gap:14px;align-items:center}
+.ps-top img{width:52px;height:52px;object-fit:contain}
+.ps-top small{display:block;font-size:13px;color:#E9D3B4}
+.ps-top b{display:block;font-family:Manrope,Inter,sans-serif;font-size:21px;font-weight:800}
+.ps-hero{background:#FFF4D6;padding:16px 22px;display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap}
+.ps-hero .big{font-family:Manrope,Inter,sans-serif;font-size:32px;font-weight:800;color:#3A1400;font-variant-numeric:tabular-nums}
+.ps-hero .side{font-size:14px;color:#5A3B00;text-align:right;line-height:1.5}
+.ps-body{padding:6px 22px 20px}
+.ps-h{margin:16px 0 4px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#8A7563}
+.ps-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid #EFE6D8;font-size:15px;font-variant-numeric:tabular-nums}
+.ps-row:last-child{border-bottom:none}
+.ps-tot{display:flex;justify-content:space-between;padding:11px 0 4px;border-top:2px solid #2B1A10;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}
+.ps-note{margin-top:14px;font-size:13px;color:#6B5A4A}
+@media print{body>*:not(.ps-bg){display:none!important}.ps-bg{position:static;background:none;padding:0}.ps-bar{display:none}}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="brand"><img src="logo.png" alt="CHOCO BOOM"><div><b>ЗП Волді</b><small>ТзОВ «ТВК «ВОЛДІ»»</small></div></div>
+  <div style="display:flex;gap:4px;background:rgba(0,0,0,.2);border-radius:var(--rs);padding:3px">
+    <button id="btnKolky" onclick="switchLocation('kolky')" style="height:34px;padding:0 14px;font-size:14px;border:none;border-radius:6px;cursor:pointer;background:var(--yl);color:var(--act);font-weight:700">Колки</button>
+    <button id="btnLviv" onclick="switchLocation('lviv')" style="height:34px;padding:0 14px;font-size:14px;border:none;border-radius:6px;cursor:pointer;background:transparent;color:rgba(255,255,255,.8)">Львів</button>
+    <button id="btnLutsk" onclick="switchLocation('lutsk')" style="height:34px;padding:0 14px;font-size:14px;border:none;border-radius:6px;cursor:pointer;background:transparent;color:rgba(255,255,255,.8)">Луцьк</button>
+  </div>
+  <select class="month-sel" id="monthSel"></select>
+  <button class="upload-btn" onclick="openUpload()">&#11014; Завантажити місяць</button>
+  <button class="upload-btn save" onclick="saveToGithub()">&#9729; Зберегти на сервер</button>
+  <button onclick="changeDataPassword()" title="Змінити пароль до даних" style="height:28px;padding:0 8px;font-size:11px;border:1px solid rgba(255,255,255,.3);border-radius:4px;background:transparent;color:rgba(255,255,255,.6);cursor:pointer">&#128274;</button>
+  <button onclick="exportDecrypted()" title="Завантажити розшифрований data.json (для налагодження)" style="height:28px;padding:0 8px;font-size:11px;border:1px solid rgba(255,255,255,.3);border-radius:4px;background:transparent;color:rgba(255,255,255,.6);cursor:pointer">&#11015;</button>
+  <button onclick="setupGhToken()" style="height:28px;padding:0 8px;font-size:11px;border:1px solid rgba(255,255,255,.3);border-radius:4px;background:transparent;color:rgba(255,255,255,.6);cursor:pointer">&#128273;</button>
+</header>
+<div class="sbar">
+  <div class="sw">
+    <span class="si">&#128269;</span>
+    <input type="text" id="si" placeholder="Введіть прізвище або ім'я..." autocomplete="off" spellcheck="false">
+    <div class="drop" id="drop"></div>
+  </div>
+  <select class="dsel" id="ds">
+    <option value="">Всі відділи</option>
+    <option>Виробництво</option><option>Керівники цехів</option><option>Цех цукерок</option>
+    <option>Цех вафель</option><option>Цех глазурі</option><option>Логістика</option>
+    <option>Технічний відділ</option><option>Охорона</option>
+  </select>
+  <span class="rc" id="rc"></span>
+  <button class="tab-btn" id="btnZvedena" onclick="toggleZvedena()">&#128202; Зведена</button>
+</div>
+<div class="main" id="main">
+  <div class="empty" id="empty"><div class="eic">&#128203;</div><h2>Введіть прізвище для пошуку</h2><p style="font-size:13px">або виберіть відділ щоб переглянути список</p></div>
+  <div id="cv" style="display:none"></div>
+  <div id="lv" style="display:none"></div>
+  <div id="zv" style="display:none"></div>
+</div>
+<div class="modal-bg" id="modalBg" style="display:none" onclick="if(event.target===this)closeUpload()">
+  <div class="modal" style="max-width:520px">
+    <h2>&#11014; Завантажити новий місяць</h2>
+    <div class="month-input-row"><label>Місяць:</label><input type="month" id="monthInput" value="2026-05"></div>
+    <div id="dropAllZone" style="border:2px dashed var(--bd2);border-radius:var(--r);padding:2rem 1.5rem;text-align:center;cursor:pointer;background:var(--sf2);margin-bottom:1rem"
+         onclick="document.getElementById('allFilesInput').click()"
+         ondragover="event.preventDefault();this.style.borderColor='var(--ac)'"
+         ondragleave="this.style.borderColor='var(--bd2)'"
+         ondrop="handleDropAll(event)">
+      <input type="file" id="allFilesInput" accept=".xlsx" multiple style="display:none" onchange="handleFilesAll(this.files)">
+      <div style="font-size:36px;margin-bottom:.5rem">&#128194;</div>
+      <div style="font-size:15px;font-weight:600;color:var(--tx)">Перетягніть всі файли сюди</div>
+      <div style="font-size:12px;color:var(--tx3);margin-top:.4rem">або натисніть щоб вибрати</div>
+      <div style="font-size:11px;color:var(--tx3);margin-top:.5rem">дані.xlsx · табель · стаж · премія_за_друга</div>
+    </div>
+    <div id="filesList" style="display:none;margin-bottom:1rem">
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--tx3);margin-bottom:.5rem">Розпізнані файли:</div>
+      <div id="filesListInner"></div>
+    </div>
+    <div class="progress" id="progress">
+      <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+      <div class="progress-text" id="progressText">Зчитування файлу...</div>
+    </div>
+    <div class="modal-btns">
+      <button class="btn-cancel" onclick="closeUpload()">Скасувати</button>
+      <button class="btn-import" id="importBtn" onclick="doImport()" disabled>Розрахувати</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+
+
+
+
+
+
+
+// ===== DATA =====
+const HISTORY = {}; // дані завантажуються з зашифрованого data.json після введення пароля
+
+// ===== STATE =====
+let currentMonth = '2026-04';
+let currentLocation = 'kolky';
+let lvivUnlocked = false;
+let lutskUnlocked = false;
+
+const KOLKY_DEPTS = ['Виробництво','Керівники цехів','Цех цукерок','Цех вафель','Цех глазурі','Логістика','Технічний відділ','Охорона'];
+const LVIV_DEPTS  = ['Львів'];
+const LUTSK_DEPTS = ['Луцьк'];
+
+function switchLocation(loc) {
+  currentLocation = loc;
+  const btnK = $('btnKolky'), btnL = $('btnLviv'), btnLt = $('btnLutsk');
+  [['btnKolky','kolky'],['btnLviv','lviv'],['btnLutsk','lutsk']].forEach(([id,l]) => {
+    const b = $(id); if (!b) return;
+    b.style.background = loc===l ? 'var(--yl)' : 'transparent';
+    b.style.color = loc===l ? 'var(--act)' : 'rgba(255,255,255,.8)';
+    b.style.fontWeight = loc===l ? '700' : '400';
+  });
+  const ds = $('ds');
+  const activeDepts = loc==='kolky' ? KOLKY_DEPTS : loc==='lviv' ? LVIV_DEPTS : LUTSK_DEPTS;
+  ds.innerHTML = '<option value="">Всі відділи</option>' +
+    activeDepts.map(d => '<option>'+d+'</option>').join('');
+  dept = ''; ds.value = '';
+  if (loc === 'lviv') {
+    if (!lvivUnlocked) { showLvivPwdModal(null); return; }
+    dept = 'Львів'; ds.value = 'Львів'; showList('Львів');
+  } else if (loc === 'lutsk') {
+    if (!lutskUnlocked) {
+      showLutskPwdModal(null);
+      return;
+    }
+    dept = 'Луцьк'; ds.value = 'Луцьк'; showList('Луцьк');
+  } else {
+    showEmpty();
+  }
+}
+let currentData = [];
+let dept = '', query = '', filtered = [], selIdx = -1;
+let zpFileData = null, tabFileData = null;
+
+// ===== INIT =====
+function init() {
+  buildMonthSelector();
+  setMonth('2026-04');
+}
+
+function buildMonthSelector() {
+  const sel = document.getElementById('monthSel');
+  sel.innerHTML = '';
+  const months = Object.keys(HISTORY).sort().reverse();
+  months.forEach(k => {
+    const o = document.createElement('option');
+    o.value = k;
+    o.textContent = HISTORY[k].label;
+    sel.appendChild(o);
+  });
+  sel.value = currentMonth;
+  sel.onchange = () => setMonth(sel.value);
+}
+
+function closeAll() {
+  zvShowing = false;
+  $('btnZvedena').classList.remove('active');
+  $('zv').style.display='none';
+  $('cv').style.display='none';
+  $('lv').style.display='none';
+  $('empty').style.display='none';
+}
+
+function updatePakDoc(val) {
+  const n = parseInt(val) || 0;
+  if (!HISTORY[currentMonth]) return;
+  const prevN = HISTORY[currentMonth].pakDoc || 0;
+  HISTORY[currentMonth].pakDoc = n;
+  // Оновити суму в зведеній (якщо відкрита)
+  const span = document.querySelector('input[onchange="updatePakDoc(this.value)"] ~ span b');
+  if (span) span.textContent = Math.round(n * 500).toLocaleString('uk-UA') + ' ₴';
+  // Оновити emp в HISTORY і перемалювати картку
+  const emps = HISTORY[currentMonth].employees || [];
+  const emp = emps.find(e => e.name && e.name.includes('Петелицький Павло'));
+  if (!emp) return;
+  const prevDopl = prevN * 500;
+  const newDopl = n * 500;
+  emp.pakDocDopl = newDopl;
+  emp.inше = Math.round(((emp.inше || 0) - prevDopl + newDopl) * 100) / 100;
+  emp.nar_zp = Math.round((emp.nar_zp - prevDopl + newDopl) * 100) / 100;
+  emp.zagalna = Math.round((emp.zagalna - prevDopl + newDopl) * 100) / 100;
+  emp.f2 = Math.round((emp.f2 - prevDopl + newDopl) * 100) / 100;
+  emp.do_vypl = Math.round((emp.f2 - (emp.avans || 0)) * 100) / 100;
+  showCard(emp);
+}
+
+function setMonth(key) {
+  currentMonth = key;
+  closeAll();
+  currentData = HISTORY[key] ? HISTORY[key].employees : [];
+  document.getElementById('monthSel').value = key;
+  // Reset search
+  document.getElementById('si').value = '';
+  dept = ''; query = '';
+  document.getElementById('ds').value = '';
+  showEmpty();
+  hideDrop();
+}
+
+// ===== HELPERS =====
+const $=id=>document.getElementById(id);
+const fmt=n=>n?Math.round(Math.abs(n)).toLocaleString('uk-UA')+' ₴':'—';
+const pct=n=>n?Math.round(n*100)+'%':'0%';
+const ini=name=>{const p=name.split(' ');return p.length>=2?(p[0][0]+p[1][0]).toUpperCase():name.slice(0,2).toUpperCase();};
+const hi=(t,q)=>q?t.replace(new RegExp('('+q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')','gi'),'<span class="hi">$1</span>'):t;
+const ob=o=>o==='штат'?'<span class="lbg bs">штат</span>':o==='ЦПХ'?'<span class="lbg bc">ЦПХ</span>':o?'<span class="lbg bb">'+o+'</span>':'';
+const sf=v=>{const f=parseFloat(v);return isNaN(f)?0:Math.round(f*100)/100;};
+
+function showToast(msg, type='ok') {
+  const t = $('toast');
+  t.textContent = msg;
+  t.className = 'toast show ' + type;
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// ===== SEARCH =====
+const siEl=$('si'), dropEl=$('drop');
+
+siEl.addEventListener('input', e => {
+  query = e.target.value.trim();
+  showDrop(query);
+  if (!query) { hideDrop(); dept ? showList(dept) : showEmpty(); }
+});
+
+siEl.addEventListener('keydown', e => {
+  const items = dropEl.querySelectorAll('.di');
+  if (e.key === 'ArrowDown') { e.preventDefault(); selIdx = Math.min(selIdx+1, items.length-1); items.forEach((el,i) => el.classList.toggle('sel', i===selIdx)); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); selIdx = Math.max(selIdx-1, 0); items.forEach((el,i) => el.classList.toggle('sel', i===selIdx)); }
+  else if (e.key === 'Enter') { if (selIdx>=0&&filtered[selIdx]) showCard(filtered[selIdx]); else if (filtered[0]) showCard(filtered[0]); }
+  else if (e.key === 'Escape') hideDrop();
+});
+
+dropEl.addEventListener('click', e => {
+  const di = e.target.closest('.di');
+  if (!di) return;
+  const emp = filtered[+di.dataset.i];
+  if (emp) { siEl.value = emp.name; showCard(emp); }
+});
+
+document.addEventListener('click', e => { if (!e.target.closest('.sw')) hideDrop(); });
+
+$('ds').addEventListener('change', e => {
+  dept = e.target.value;
+  hideDrop();
+  // Close зведена if open
+  if (zvShowing) {
+    zvShowing = false;
+    $('btnZvedena').classList.remove('active');
+    $('zv').style.display = 'none';
+  }
+  // Clear search when selecting a dept — card should close and dept list opens
+  query = ''; siEl.value = ''; hideDrop();
+  if (dept === 'Львів' && !lvivUnlocked) { e.target.value = ''; dept = ''; showLvivPwdModal(null); return; }
+  if (dept === 'Луцьк' && !lutskUnlocked) { e.target.value = ''; dept = ''; showLutskPwdModal(null); return; }
+  dept ? showList(dept) : showEmpty();
+});
+
+function showDrop(q) {
+  if (!q) { hideDrop(); return; }
+  filtered = currentData.filter(e => e.name.toLowerCase().includes(q.toLowerCase())).slice(0, 10);
+  if (!filtered.length) { hideDrop(); return; }
+  dropEl.innerHTML = filtered.map((e, i) =>
+    '<div class="di" data-i="'+i+'"><div class="lav" style="width:28px;height:28px;font-size:11px">'+ini(e.name)+'</div>'
+    +'<div style="flex:1;min-width:0"><div style="font-weight:600">'+hi(e.name,q)+'</div>'
+    +'<div style="font-size:11px;color:var(--tx2)">'+e.posada+'</div></div>'
+    +'<div style="font-size:11px;color:var(--tx3)">'+e.dept+'</div></div>'
+  ).join('');
+  dropEl.classList.add('open');
+  selIdx = -1;
+}
+
+function hideDrop() { dropEl.classList.remove('open'); }
+
+function showEmpty() {
+  $('zv').style.display='none'; $('cv').style.display='none'; $('lv').style.display='none';
+  $('btnZvedena').classList.remove('active'); zvShowing=false;
+  $('empty').style.display=''; $('rc').textContent='';
+}
+
+function showList(d) {
+  // Password check for protected locations
+  if (d === 'Львів' && !lvivUnlocked) { showLvivPwdModal(null); return; }
+  if (d === 'Луцьк' && !lutskUnlocked) { showLutskPwdModal(null); return; }
+  $('empty').style.display='none'; $('cv').style.display='none';
+  $('zv').style.display='none'; $('btnZvedena').classList.remove('active'); zvShowing=false;
+  $('lv').style.display='';
+  let emps = currentData.filter(e => e.dept === d);
+  if (d === 'Цех цукерок') emps = emps.slice().sort((a, b) => (a.name||'').localeCompare(b.name||'', 'uk'));
+  $('rc').textContent = emps.length + ' осіб';
+
+  // Totals
+  const tot = (key) => emps.reduce((s, e) => s + (e[key]||0), 0);
+  const fmtT = n => n ? Math.round(n).toLocaleString('uk-UA') + ' ₴' : '—';
+  const fmtC = n => n ? Math.round(n).toLocaleString('uk-UA') : '—';
+
+  const tNarZp = tot('nar_zp'), tKartu = tot('kartu'), tTaxes = tot('taxes');
+  const tF2 = tot('f2'), tAvans = tot('avans');
+  const tDv = emps.reduce((s, e) => {
+    if (e.name && e.name.includes('Яльохін')) return s;
+    const dv = e.do_vypl !== undefined ? e.do_vypl : (e.f2 || 0);
+    return s + (dv > 0 ? dv : 0);
+  }, 0);
+  const tZagalna = emps.reduce((s,e) => {
+    return s + (e.kartu||0) + (e.f2||0);
+  }, 0);
+
+  // Detect columns present in this dept
+  const hasPlan = emps.some(e => e.plan_t !== undefined);
+  const hasStazh = emps.some(e => e.stazh_prem > 0);
+  const hasTonazh = emps.some(e => e.prem_tonazh !== undefined);
+  const hasPlanPrem = emps.some(e => e.prem_plan !== undefined);
+  const hasNochni = emps.some(e => e.nochni > 0);
+  const hasTransport = emps.some(e => e.transport > 0);
+  const hasVidpusk = emps.some(e => e.vidpusk > 0);
+  const hasMob = emps.some(e => e.mob > 0);
+  const hasSumish = emps.some(e => e.sumish !== undefined && e.sumish !== 0);
+  const hasInше = emps.some(e => e.inше !== undefined && e.inше !== 0);
+  const hasAvans = emps.some(e => e.avans > 0);
+
+  // Build header
+  let th = '<tr>'
+    + '<th>Посада</th>'
+    + '<th>ПІБ</th>'
+    + '<th>Год.</th>'
+    + '<th>%&nbsp;норми</th>';
+  if (hasPlan) th += '<th>План&nbsp;т</th><th>Факт&nbsp;т</th><th>%&nbsp;плану</th>';
+  th += '<th>Оклад</th><th>Ставка</th>';
+  if (hasStazh) th += '<th>Стаж</th><th>Надбавка</th>';
+  if (hasTonazh) th += '<th>Пр. тонаж</th>';
+  if (hasPlanPrem) th += '<th>Пр. план</th>';
+  if (hasNochni) th += '<th>Нічні</th>';
+  if (hasTransport) th += '<th>Транспорт</th>';
+  if (hasVidpusk) th += '<th>Відпуск.</th>';
+  if (hasMob) th += '<th>Моб.</th>';
+  if (hasSumish) th += '<th>Суміщ.</th>';
+  if (hasInше) th += '<th>Доплата (інше)</th>';
+  th += '<th class="sep">Нарах. ЗП</th>'
+    + '<th>Нарах. Ф1</th>'
+    + '<th>Податки</th>'
+    + '<th>На картку Ф1</th>'
+    + '<th class="sep">ЗП&nbsp;Ф2</th>';
+  if (hasAvans) th += '<th>Аванс</th>';
+  th += '<th>До виплати</th><th class="sep">На руки</th></tr>';
+
+  // Build rows
+  const rows = emps.map((e, i) => {
+    const dv = e.do_vypl !== undefined ? e.do_vypl : (e.f2 || 0);
+    let td = '<tr data-idx="'+i+'">'
+      + '<td style="max-width:130px;overflow:hidden;text-overflow:ellipsis;text-align:left">'+e.posada+'</td>'
+      + '<td style="max-width:160px;text-align:left">'+e.name+(e.oform?'<br><span style="font-size:10px;color:var(--tx3)">'+e.oform+'</span>':'')+'</td>'
+      + '<td>'+(e.hod||0)+'</td>'
+      + '<td class="mut">'+(e.pct_normy?Math.round(e.pct_normy*100)+'%':'—')+'</td>';
+    if (hasPlan) td += '<td class="mut">'+(e.plan_t||'—')+'</td><td class="mut">'+(e.fakt_t||'—')+'</td><td class="mut">'+(e.pct_plan?Math.round(e.pct_plan*100)+'%':'—')+'</td>';
+    td += '<td class="mut">'+Math.round(e.oklad||0).toLocaleString('uk-UA')+'</td>'
+      + '<td>'+Math.round(e.stavka||0).toLocaleString('uk-UA')+'</td>';
+    if (hasStazh) td += '<td class="mut">'+(e.stazh_years||0)+'</td><td>'+(e.stazh_prem>0?Math.round(e.stazh_prem).toLocaleString('uk-UA'):'—')+'</td>';
+    if (hasTonazh) td += '<td class="'+(e.prem_tonazh>0?'pos':'mut')+'">'+(e.prem_tonazh>0?Math.round(e.prem_tonazh).toLocaleString('uk-UA'):'—')+'</td>';
+    if (hasPlanPrem) td += '<td class="'+(e.prem_plan>0?'pos':'mut')+'">'+(e.prem_plan>0?Math.round(e.prem_plan).toLocaleString('uk-UA'):'—')+'</td>';
+    if (hasNochni) td += '<td>'+(e.nochni>0?Math.round(e.nochni).toLocaleString('uk-UA'):'—')+'</td>';
+    if (hasTransport) td += '<td>'+(e.transport>0?Math.round(e.transport).toLocaleString('uk-UA'):'—')+'</td>';
+    if (hasVidpusk) td += '<td>'+(e.vidpusk>0?Math.round(e.vidpusk).toLocaleString('uk-UA'):'—')+'</td>';
+    if (hasMob) td += '<td>'+(e.mob>0?Math.round(e.mob).toLocaleString('uk-UA'):'—')+'</td>';
+    if (hasSumish) td += '<td class="'+(e.sumish<0?'neg':e.sumish>0?'pos':'mut')+'">'+(e.sumish?Math.round(e.sumish).toLocaleString('uk-UA'):'—')+'</td>';
+    if (hasInше) td += '<td class="'+(e.inше<0?'neg':e.inше>0?'pos':'mut')+'">'+(e.inше?Math.round(e.inше).toLocaleString('uk-UA'):'—')+'</td>';
+    td += '<td class="sep" style="font-weight:700;color:var(--bl)">'+Math.round(e.nar_zp||0).toLocaleString('uk-UA')+'</td>'
+      + '<td>'+Math.round(e.f1||0).toLocaleString('uk-UA')+'</td>'
+      + '<td class="neg">'+Math.round(e.taxes||0).toLocaleString('uk-UA')+'</td>'
+      + '<td class="pos">'+Math.round(e.kartu||0).toLocaleString('uk-UA')+'</td>'
+      + '<td class="sep '+(e.f2<0?'neg':e.f2>0?'pos':'mut')+'">'+Math.round(e.f2||0).toLocaleString('uk-UA')+'</td>';
+    if (hasAvans) td += '<td style="color:var(--or)">'+(e.avans>0?Math.round(e.avans).toLocaleString('uk-UA'):'—')+'</td>';
+    td += '<td class="'+(dv<0?'neg':dv>0?'pos':'mut')+'">'+Math.round(dv).toLocaleString('uk-UA')+'</td>'
+      + '<td class="sep" style="font-weight:600">'+Math.round((e.kartu||0)+(e.f2||0)).toLocaleString('uk-UA')+'</td>'
+      + '</tr>';
+    return td;
+  }).join('');
+
+  // Build footer totals
+  let tf = '<tr>'
+    + '<td colspan="2" style="text-align:left">Разом: '+emps.length+' осіб</td>'
+    + '<td>'+emps.reduce((s,e)=>s+(e.hod||0),0).toFixed(1)+'</td>'
+    + '<td></td>';
+  if (hasPlan) tf += '<td></td><td></td><td></td>';
+  tf += '<td></td><td></td>';
+  if (hasStazh) tf += '<td></td><td>'+Math.round(tot('stazh_prem')).toLocaleString('uk-UA')+'</td>';
+  if (hasTonazh) tf += '<td>'+Math.round(tot('prem_tonazh')).toLocaleString('uk-UA')+'</td>';
+  if (hasPlanPrem) tf += '<td>'+Math.round(tot('prem_plan')).toLocaleString('uk-UA')+'</td>';
+  if (hasNochni) tf += '<td>'+Math.round(tot('nochni')).toLocaleString('uk-UA')+'</td>';
+  if (hasTransport) tf += '<td>'+Math.round(tot('transport')).toLocaleString('uk-UA')+'</td>';
+  if (hasVidpusk) tf += '<td>'+Math.round(tot('vidpusk')).toLocaleString('uk-UA')+'</td>';
+  if (hasMob) tf += '<td>'+Math.round(tot('mob')).toLocaleString('uk-UA')+'</td>';
+  if (hasSumish) tf += '<td>'+Math.round(tot('sumish')).toLocaleString('uk-UA')+'</td>';
+  if (hasInше) tf += '<td>'+Math.round(tot('inше')).toLocaleString('uk-UA')+'</td>';
+  tf += '<td class="sep" style="color:var(--bl)">'+Math.round(tNarZp).toLocaleString('uk-UA')+'</td>'
+    + '<td>'+Math.round(tot('f1')).toLocaleString('uk-UA')+'</td>'
+    + '<td style="color:var(--rd)">'+Math.round(tTaxes).toLocaleString('uk-UA')+'</td>'
+    + '<td style="color:var(--gn)">'+Math.round(tKartu).toLocaleString('uk-UA')+'</td>'
+    + '<td class="sep" style="color:var(--gn)">'+Math.round(tF2).toLocaleString('uk-UA')+'</td>';
+  if (hasAvans) tf += '<td style="color:var(--or)">'+Math.round(tAvans).toLocaleString('uk-UA')+'</td>';
+  tf += '<td style="color:var(--gn)">'+Math.round(tDv).toLocaleString('uk-UA')+'</td></tr>';
+
+  $('lv').innerHTML =
+    '<div class="dept-title-row">'
+    +'<button onclick="toggleZvedena()" style="height:32px;padding:0 12px;border:none;border-radius:6px;background:var(--sf2);color:var(--tx);cursor:pointer;font-size:13px;display:flex;align-items:center;gap:4px;white-space:nowrap">&#8592; Зведена</button>'
+    +'<h2>'+d+' <span style="font-size:13px;font-weight:400;color:var(--tx3);font-family:sans-serif">'+emps.length+' осіб · '+HISTORY[currentMonth].label+'</span></h2>'
+    +'<div class="dept-totals">'
+    +'<div class="dt-chip"><div class="dtl">Нарах. ЗП</div><div class="dtv b">'+Math.round(tNarZp).toLocaleString('uk-UA')+' ₴</div></div>'
+    +'<div class="dt-chip"><div class="dtl">На картки Ф1</div><div class="dtv g">'+Math.round(tKartu).toLocaleString('uk-UA')+' ₴</div></div>'
+    +(tAvans>0?'<div class="dt-chip"><div class="dtl">Авансів видано</div><div class="dtv o">'+Math.round(tAvans).toLocaleString('uk-UA')+' ₴</div></div>':'')
+    +'<div class="dt-chip"><div class="dtl">ЗП на руки загалом</div><div class="dtv b">'+Math.round(tZagalna).toLocaleString('uk-UA')+' ₴</div></div>'+'<div class="dt-chip"><div class="dtl">До виплати готівкою</div><div class="dtv g">'+Math.round(tDv).toLocaleString('uk-UA')+' ₴</div></div>'
+    +'<button onclick="downloadDeptXlsx()" style="height:34px;padding:0 14px;border:none;border-radius:6px;background:#2d5a3d;color:#fff;cursor:pointer;font-size:12px;font-weight:600;white-space:nowrap">&#11123; Excel</button>'
+    +'</div></div>'
+    +'<div class="dept-wrap">'
+    +'<table class="dept-table">'
+    +'<thead>'+th+'</thead>'
+    +'<tbody>'+rows+'</tbody>'
+    +'<tfoot>'+tf+'</tfoot>'
+    +'</table></div>';
+
+  // Dept note
+  const deptNoteText = getNoteData(currentMonth, 'dept_'+d, 'text') || '';
+  const deptApproved = getNoteData(currentMonth, 'dept_'+d, 'approved');
+  $('lv').insertAdjacentHTML('beforeend',
+    '<div class="dept-note-wrap">'
+    +'<div style="font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--tx3);margin-bottom:5px">Примітка по відділу</div>'
+    +'<textarea class="dept-note-area dept-note-ta" rows="2" data-dept="'+d+'" placeholder="Примітка..."'+(deptApproved?' disabled':'')+'>'+deptNoteText+'</textarea>'
+    +'<div class="approval-row" style="margin-top:.4rem">'
+    +buildApprovalBtn(currentMonth,'dept_'+d)
+    +'</div></div>'
+  );
+
+  // Dept note change listener
+  $('lv').querySelectorAll('.dept-note-ta').forEach(ta => {
+    ta.addEventListener('change', () => saveDeptNote(ta.dataset.dept, ta.value));
+  });
+
+  // Click row → open card
+  $('lv').querySelectorAll('tbody tr').forEach((el, i) => {
+    el.addEventListener('click', () => showCard(emps[i]));
+  });
+}
+
+function r(lbl, val, cls, tag) {
+  if (!val && val !== 0) return '';
+  return '<div class="row"><span class="rl">'+lbl+(tag?' '+tag:'')+'</span><span class="rv '+(cls||'')+'">'+val+'</span></div>';
+}
+
+function showCard(e) {
+  if (e && e.dept === 'Львів' && !lvivUnlocked) {
+    showLvivPwdModal(e); return;
+  }
+  if (e && e.dept === 'Луцьк' && !lutskUnlocked) {
+    showLutskPwdModal(e); return;
+  }
+  doShowCard(e);
+}
+
+function showLvivPwdModal(emp) {
+  const bg = document.createElement('div');
+  bg.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;display:flex;align-items:center;justify-content:center';
+  const box = document.createElement('div');
+  box.style.cssText = 'background:#fff;border-radius:10px;padding:1.5rem;width:320px;box-shadow:0 16px 48px rgba(0,0,0,.2)';
+  const h3 = document.createElement('h3');
+  h3.textContent = '🔒 Доступ до Львова'; h3.style.fontFamily='Georgia,serif'; h3.style.marginBottom='1rem';
+  const inp = document.createElement('input');
+  inp.type='password'; inp.placeholder='Введіть пароль...';
+  inp.style.cssText='width:100%;height:38px;font-size:14px;padding:0 10px;border:1.5px solid #ccc;border-radius:6px;margin-bottom:1rem;outline:none;display:block;box-sizing:border-box';
+  const row = document.createElement('div'); row.style.cssText='display:flex;gap:8px;justify-content:flex-end';
+  const btnC = document.createElement('button');
+  btnC.textContent='Скасувати'; btnC.style.cssText='height:34px;padding:0 16px;border:1.5px solid #ccc;border-radius:6px;background:transparent;cursor:pointer';
+  const btnO = document.createElement('button');
+  btnO.textContent='Увійти'; btnO.style.cssText='height:34px;padding:0 16px;border:none;border-radius:6px;background:#2d5a3d;color:#fff;cursor:pointer;font-weight:600';
+  row.appendChild(btnC); row.appendChild(btnO);
+  box.appendChild(h3); box.appendChild(inp); box.appendChild(row);
+  bg.appendChild(box); document.body.appendChild(bg); inp.focus();
+  btnC.onclick = () => bg.remove();
+  const ok = () => {
+    if (inp.value==='1975') { lvivUnlocked=true; bg.remove(); if(emp){doShowCard(emp);}else{const ds=$('ds');ds.innerHTML='<option value=>Всі відділи</option><option>Львів</option>';dept='Львів';ds.value='Львів';showList('Львів');} }
+    else { inp.style.borderColor='red'; inp.value=''; inp.placeholder='Невірний пароль'; }
+  };
+  btnO.onclick = ok;
+  inp.addEventListener('keydown', ev => { if (ev.key==='Enter') ok(); });
+}
+
+function showLutskPwdModal(emp) {
+  const bg=document.createElement('div');
+  bg.style.cssText='position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:500;display:flex;align-items:center;justify-content:center';
+  const box=document.createElement('div');
+  box.style.cssText='background:#fff;border-radius:10px;padding:1.5rem;width:320px;box-shadow:0 16px 48px rgba(0,0,0,.2)';
+  const h3=document.createElement('h3');
+  h3.textContent='Луцьк - доступ'; h3.style.fontFamily='Georgia,serif'; h3.style.marginBottom='1rem';
+  const inp=document.createElement('input');
+  inp.type='password'; inp.placeholder='Пароль...';
+  inp.style.cssText='width:100%;height:38px;font-size:14px;padding:0 10px;border:1.5px solid #ccc;border-radius:6px;margin-bottom:1rem;outline:none;display:block;box-sizing:border-box';
+  const row=document.createElement('div'); row.style.cssText='display:flex;gap:8px;justify-content:flex-end';
+  const btnC=document.createElement('button');
+  btnC.textContent='Скасувати'; btnC.style.cssText='height:34px;padding:0 16px;border:1.5px solid #ccc;border-radius:6px;background:transparent;cursor:pointer';
+  const btnO=document.createElement('button');
+  btnO.textContent='Увійти'; btnO.style.cssText='height:34px;padding:0 16px;border:none;border-radius:6px;background:#2d5a3d;color:#fff;cursor:pointer;font-weight:600';
+  row.appendChild(btnC); row.appendChild(btnO);
+  box.appendChild(h3); box.appendChild(inp); box.appendChild(row);
+  bg.appendChild(box); document.body.appendChild(bg); inp.focus();
+  btnC.onclick=()=>bg.remove();
+  const ok=()=>{
+    if(inp.value==='1085'){
+      lutskUnlocked=true; bg.remove();
+      if(emp){doShowCard(emp);}
+      else{const ds=$('ds');ds.innerHTML='<option value="">Всі відділи</option><option>Луцьк</option>';dept='Луцьк';ds.value='Луцьк';showList('Луцьк');}
+    }else{inp.style.borderColor='red';inp.value='';inp.placeholder='Невірний пароль';}
+  };
+  btnO.onclick=ok;
+  inp.addEventListener('keydown',ev=>{if(ev.key==='Enter')ok();});
+}
+
+function doShowCard(e) {
+  window._cardEmp = e;
+  hideDrop();
+  $('empty').style.display='none'; $('lv').style.display='none';
+  $('zv').style.display='none'; $('btnZvedena').classList.remove('active'); zvShowing=false;
+  $('cv').style.display=''; $('rc').textContent='';
+  const hasPlan = e.plan_t !== undefined;
+  const dv = e.do_vypl !== undefined ? e.do_vypl : (e.f2 || 0);
+  const dvs = dv>0?'cash':dv<0?'neg':'';
+  const stPct = Math.min((e.stazh_years||0)/30*100, 100);
+  let det = '';
+  if (e.stavka) det += r('Ставка від відпрацьованих годин', fmt(e.stavka), '');
+  // Поворотна премія не показується в нарахуваннях - вона в розподілі
+  if (e.prem_norma !== undefined && e.prem_norma > 0) det += r(e.dept==='Охорона' ? 'Премія за відсутність алкоголю' : 'Премія за виконання норми год.', fmt(e.prem_norma), 'pos');
+  if (e.prem_tonazh !== undefined && e.dept === 'Керівники цехів') det += r((e.name||'').includes('Юрук') ? 'Премія за відсоток цілої вафлі відносно загальної виробітки' : 'Премія за тонаж', e.prem_tonazh>0?fmt(e.prem_tonazh):'0 ₴', e.prem_tonazh>0?'pos':'mut', '<span class="tag '+(e.prem_tonazh>0?'ok':'nv')+'">'+(e.prem_tonazh>0?'нараховано':'не нараховано')+'</span>');
+  if (e.prem_plan !== undefined && e.dept === 'Керівники цехів') det += r('Премія за виконання плану', e.prem_plan>0?fmt(e.prem_plan):'0 ₴', e.prem_plan>0?'pos':'mut', '<span class="tag '+(e.prem_plan>0?'ok':'nv')+'">'+(e.prem_plan>0?'нараховано':'не нараховано')+'</span>');
+  if (e.prem_vyyavl !== undefined && e.prem_vyyavl > 0) det += r(e.dept==='Охорона' ? 'Премія за виявлення алкоголю' : 'Премія за виявлення порушень', fmt(e.prem_vyyavl), 'pos');
+  if (e.stazh_prem > 0) det += r('За стаж ('+Math.round(e.stazh_years)+' р. × 150 ₴)', fmt(e.stazh_prem), 'pos');
+  if (e.nochni > 0) det += r('Нічні / святкові / вихідні', fmt(e.nochni), 'pos');
+  if (e.transport > 0) det += r('Компенсація транспорту', fmt(e.transport), 'pos');
+  if (e.vidpusk > 0) det += r('Відпускні / лікарняні', fmt(e.vidpusk), 'pos');
+  if (e.likar_fss > 0) det += r('Лікарняні за рах. ФСС', fmt(e.likar_fss), 'pos');
+  if (e.mob > 0) det += r('Доплата моб. зв’язок', fmt(e.mob), 'pos');
+  if (e.sumish !== undefined && e.sumish > 0) det += r('Доплата за суміщення посад', fmt(e.sumish), 'pos');
+  if (e.sumish !== undefined && e.sumish < 0) det += r('Утримання (суміщення)', fmt(e.sumish), 'neg');
+  if (e.perekydka !== undefined && e.perekydka > 0) det += r('Перекидка на Ф1', fmt(e.perekydka), 'pos');
+  if (e.shtraf !== undefined && e.shtraf < 0) det += r('Штраф', fmt(e.shtraf), 'neg');
+  // Show individual доплати
+  if (e.dopList && e.dopList.length) {
+    e.dopList.forEach(function(d) {
+      const desc = (d.desc||'').toLowerCase();
+      // Skip суміщення/замін items - shown separately as e.sumish
+      if (desc.includes('суміщ') || desc.includes('сумісн')) return;
+      // Skip моб items - shown separately
+      if (desc.includes('моб')) return;
+      const label = d.desc || 'Доплата';
+      const _amtStr = (d.amt < 0 ? '− ' : '') + fmt(d.amt);
+      det += r(label.charAt(0).toUpperCase()+label.slice(1), _amtStr, d.amt>0?'pos':'neg');
+    });
+  } else {
+    if (e.inше !== undefined && e.inше > 0) det += r('Доплата (інше)', fmt(e.inше), 'pos');
+    if (e.inше !== undefined && e.inше < 0) det += r('Утримання (інше)', fmt(e.inше), 'neg');
+  }
+  // Show drug separately
+  if (e.drug && e.drug > 0) det += r('Премія за приведи друга', fmt(e.drug), 'pos');
+  if (e.lutsk_sumish && e.lutsk_sumish > 0) det += r('Доплата за суміщення', fmt(e.lutsk_sumish), 'pos');
+  if (e.lutsk_pryb && e.lutsk_pryb > 0) det += r('Доплата за прибирання', fmt(e.lutsk_pryb), 'pos');
+  if (e.lutsk_pdv && e.lutsk_pdv > 0) det += r('% від повернення ПДВ', fmt(e.lutsk_pdv), 'pos');
+  // Шокобум для Тимочко
+  if (e.lviv_shokobum) det += r('Шокобум оплачує за Моджі', fmt(e.lviv_shokobum), 'mut');
+  // % від продажів
+  if (e.lviv_sales && e.lviv_sales > 0) det += r('% від продажів' + (e.lviv_sales_base ? ' (продажі: ' + Math.round(e.lviv_sales_base).toLocaleString('uk-UA') + ' ₴)' : ''), fmt(e.lviv_sales), 'pos');
+  // Пакети документів на експорт
+  if (e.pakDocDopl && e.pakDocDopl > 0) det += r('Пакети документів на експорт', fmt(e.pakDocDopl), 'pos');
+  // ФОП надбавка
+  if (e.lviv_fop_pct_bonus && e.lviv_fop_pct_bonus > 0) det += r('Надбавка ФОП (+6%)', fmt(e.lviv_fop_pct_bonus), 'pos');
+  if (e.lviv_fop_dopl && e.lviv_fop_dopl > 0) det += r('Доплата ФОП', fmt(e.lviv_fop_dopl), 'pos');
+
+  $('cv').innerHTML = '<button class="back" onclick="goBack()">← Назад</button><button class="back" onclick="showPayslip(window._cardEmp)">Розрахунковий листок</button><div class="card">'
+    +'<div class="ctop"><div class="av">'+ini(e.name)+'</div><div><h2>'+e.name+'</h2><div class="sub">'+e.posada+' · '+e.dept+'</div></div>'
+    +'<div class="bdgs">'+(e.oform?'<span class="bdg">'+e.oform+'</span>':'')
+    +'<span class="bdg">'+(e.hod||0)+' / '+(e.norma||168)+' год.</span>'
+    +(hasPlan?'<span class="bdg">план '+e.fakt_t+' / '+e.plan_t+' т ('+pct(e.pct_plan)+')</span>':'')
+    +'</div></div>'
+    +'<div class="sums">'
+    +'<div class="sc"><div class="sl">Нараховано ЗП</div><div class="sv b">'+(e.nar_zp?Math.round(e.nar_zp).toLocaleString('uk-UA')+' ₴':'—')+'</div><div class="ss">загальна сума</div></div>'
+    +'<div class="sc"><div class="sl">На картку Ф1</div><div class="sv g">'+(e.kartu>0?Math.round(e.kartu).toLocaleString('uk-UA')+' ₴':'—')+'</div><div class="ss">безготівково</div></div>'
+    +(e.taxes>0?'<div class="sc"><div class="sl">Податки</div><div class="sv r">− '+Math.round(e.taxes-(e.povor||0)*0.23-(e.tax_refund||0)).toLocaleString('uk-UA')+' ₴</div><div class="ss">фактично</div></div>':'')
+    +'<div class="sc" style="background:var(--acb)"><div class="sl" style="color:var(--act)">ЗП на руки загалом</div><div class="sv g">'+Math.round((e.zagalna||e.nar_zp||0)-(e.taxes||0)+(e.povor||0)*0.23+(e.tax_refund||0)).toLocaleString('uk-UA')+' ₴</div><div class="ss">картка + готівка</div></div>'
+    +'<div class="sc"><div class="sl">Аванс</div><div class="sv" style="color:'+(e.avans>0?'var(--or)':'var(--tx3)')+'">'+(e.avans>0?Math.round(e.avans).toLocaleString('uk-UA')+' ₴':'—')+'</div><div class="ss">'+(e.avans>0?'видано':'')+'</div></div>'
+    +'<div class="sc"><div class="sl">Ф2 до виплати готівкою</div><div class="sv '+(dv>0?'g':dv<0?'r':'')+'" title="'+(e.povor&&e.povor>0?'ЗП готівка: '+Math.round(dv-Math.round(e.povor*0.23)).toLocaleString('uk-UA')+' грн | компенсація податків: +'+Math.round(e.povor*0.23).toLocaleString('uk-UA')+' грн':'')+'">'+(dv?Math.round(Math.abs(dv)).toLocaleString('uk-UA')+' ₴':'—')+'</div><div class="ss">'+(dv<0?'⚠ переплата':e.povor&&e.povor>0?'готівка + компенс.':'готівкою')+'</div></div>'
+    +'</div>'
+    
+    +'<div class="sec"><div class="sec-t">Нарахування — деталі</div><div class="rows">'
+    +'<div class="row"><span class="rl">Оклад (чистий) / для розрахунку</span><span class="rv mut">'+Math.round(e.oklad).toLocaleString('uk-UA')+' ₴ / '+Math.round(e.oklad_obr).toLocaleString('uk-UA')+' ₴</span></div>'
+    +'<div class="row"><span class="rl">Відпрацьовано / норма</span><span class="rv mut">'+(e.hod||0)+' год. / '+(e.norma||168)+' год. ('+pct(e.pct_normy||0)+')</span></div>'
+    +(hasPlan?'<div class="row"><span class="rl">Виконання плану виробництва</span><span class="rv mut">'+e.fakt_t+' т з '+e.plan_t+' т = <b>'+pct(e.pct_plan)+'</b></span></div>':'')
+    +det
+    +'<div class="rtot"><span>Нараховано ЗП (загалом)</span><span style="color:var(--bl)">'+(e.nar_zp?Math.round(e.nar_zp).toLocaleString('uk-UA')+' ₴':'—')+'</span></div>'
+    +'</div></div>'
+    +'<div class="sec"><div class="sec-t">Розподіл та виплата</div><div class="rows">'
+    +'<div class="row"><span class="rl">Нараховано Ф1</span><span class="rv">'+(e.f1?Math.round(e.f1).toLocaleString('uk-UA')+' ₴':'—')+'</span></div>'
+    +(e.povor>0?'<div class="row"><span class="rl" style="padding-left:12px;color:var(--tx3)">в т.ч. оклад</span><span class="rv mut">'+Math.round(e.f1-e.povor).toLocaleString('uk-UA')+' ₴</span></div>':'')
+    +(e.povor>0?'<div class="row"><span class="rl" style="padding-left:12px;color:var(--tx3)">в т.ч. поворотна премія</span><span class="rv mut">'+Math.round(e.povor).toLocaleString('uk-UA')+' ₴</span></div>':'')
+    +'<div class="row"><span class="rl">Податки (23%)</span><span class="rv neg">'+(e.taxes?'− '+Math.round(e.taxes).toLocaleString('uk-UA')+' ₴':'—')+'</span></div>'
+    +(e.tax_refund?'<div class="row"><span class="rl" style="padding-left:12px;color:var(--tx3)">'+(e.tax_refund>0?'компенсація податку':'додатково утримано податку')+'</span><span class="rv '+(e.tax_refund>0?'pos':'neg')+'">'+(e.tax_refund>0?'+':'− ')+Math.round(Math.abs(e.tax_refund)).toLocaleString('uk-UA')+' ₴</span></div>':'')
+    +(e.povor>0?'<div class="row"><span class="rl" style="padding-left:12px;color:var(--tx3)">відшкодування податків з премії</span><span class="rv pos">+'+Math.round(e.povor*0.23).toLocaleString('uk-UA')+' ₴</span></div>':'')
+    +'<div class="row"><span class="rl">На картку Ф1</span><span class="rv pos">'+(e.kartu>0?Math.round(e.kartu).toLocaleString('uk-UA')+' ₴':'—')+'</span></div>'
+    +'<div class="row"><span class="rl">ЗП Ф2 (готівкова частина)</span><span class="rv '+(e.f2>0?'pos':e.f2<0?'neg':'')+'">'+(e.f2!==undefined?Math.round(e.f2).toLocaleString('uk-UA')+' ₴':'—')+(e.f2<0?' ← повернення':'')+'</span></div>'
+    +(e.name.includes('Петелицький Павло')?'<div class="row"><span class="rl">Пакети документів на експорт</span><span class="rv"><input type="number" min="0" step="1" value="'+((HISTORY[currentMonth]||{}).pakDoc||0)+'" style="width:70px;height:26px;font-size:13px;padding:0 6px;border:1.5px solid var(--bd2);border-radius:var(--rs);background:var(--sf2);color:var(--tx);text-align:right;outline:none" onchange="updatePakDoc(this.value)"> × 500 ₴</span></div>':'')
+    +'<div class="row"><span class="rl">Аванс (введи вручну)</span><span class="rv"><input type="number" min="0" step="100" value="'+(e.avans||0)+'" style="width:100px;height:26px;font-size:13px;padding:0 6px;border:1.5px solid var(--bd2);border-radius:var(--rs);background:var(--sf2);color:var(--tx);text-align:right;outline:none" onchange="updateAvans(\'' + e.name + '\', this.value)"></span></div>'
+    +'<div class="rtot"><span>До виплати готівкою</span><span style="color:'+(dv>0?'var(--gn)':dv<0?'var(--rd)':'var(--tx2)')+'">'+( dv!==0?Math.round(Math.abs(dv)).toLocaleString('uk-UA')+' ₴'+(dv<0?' (переплата)':''):'—')+'</span></div>'
+    +'</div></div>'
+   
+    +'</div>';
+}
+
+
+// ===== РОЗРАХУНКОВИЙ ЛИСТОК (для працівника, без джерел цифр) =====
+function showPayslip(e) {
+  if (!e) return;
+  const r2 = n => Math.round((n || 0) * 100) / 100;
+  const money = n => Math.round(n).toLocaleString('uk-UA') + ' ₴';
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const label = (HISTORY[currentMonth] || {}).label || '';
+  // Нараховано: відомі складові; усе, що не розкладено, — «Інші доплати», щоб сума завжди збігалась
+  const nar = [];
+  const add = (t, v) => { if (Math.abs(v || 0) >= 0.5) nar.push([t, r2(v)]); };
+  add('Оплата за відпрацьований час', e.stavka);
+  add('Премія за понаднормові години' + (e.hod > e.norma && e.prem_norma ? ' (' + r2(e.hod - e.norma) + ' год)' : ''), e.dept === 'Охорона' ? 0 : e.prem_norma);
+  if (e.dept === 'Охорона') add('Премія', (e.prem_norma || 0) + (e.prem_vyyavl || 0));
+  add('Премія за тонаж', e.prem_tonazh);
+  add('Премія за план', e.prem_plan);
+  add('Надбавка за стаж' + (e.stazh_years ? ' (' + e.stazh_years + ' р.)' : ''), e.stazh_prem);
+  add('Відпускні', e.vidpusk);
+  add('Лікарняні', e.likar_fss);
+  add('Мобільний зв’язок', e.mob);
+  add('Доплата за суміщення', e.sumish);
+  add('Відсоток від продажів', e.lviv_sales);
+  (e.dopList || []).filter(d => !/моб|суміщ|сумісн/i.test(d.desc || '')).forEach(d => add(d.desc ? d.desc.charAt(0).toUpperCase() + d.desc.slice(1) : 'Доплата', d.amt));
+  add('Пакети документів на експорт', e.pakDocDopl);
+  const known = nar.reduce((s, x) => s + x[1], 0);
+  add('Інші доплати', r2((e.nar_zp || 0) - known));
+  const total = r2(e.nar_zp || 0);
+  const kartu = r2(e.kartu || 0), avans = r2(e.avans || 0);
+  const cash = r2(e.do_vypl !== undefined ? e.do_vypl : (e.f2 || 0) - avans);
+  const hands = r2(kartu + avans + cash);
+  const tax = r2(total - hands);
+  const row = (t, v, neg) => '<div class="ps-row"><span>' + esc(t) + '</span><span>' + (neg ? '−' : '') + money(Math.abs(v)) + '</span></div>';
+  const cashRow = cash < 0 ? row('Повернути готівкою', cash, true) : row('Готівкою', cash);
+  const html = '<div class="ps-bg" id="psBg" onclick="if(event.target===this)closePayslip()"><div class="ps-wrap">'
+    + '<div class="ps-bar"><button onclick="closePayslip()">Закрити</button><button onclick="window.print()">Друк / PDF</button><button class="pri" onclick="savePayslipPng()">Зберегти картинкою</button></div>'
+    + '<div class="ps" id="psCard">'
+    + '<div class="ps-top"><img src="logo.png" alt="CHOCO BOOM"><div><small>Розрахунковий листок · ' + esc(label) + '</small><b>' + esc(e.name) + '</b><small>' + esc(e.posada || '') + (e.dept ? ' · ' + esc(e.dept) : '') + '</small></div></div>'
+    + '<div class="ps-hero"><div><div style="font-size:13px;color:#5A3B00">До отримання за місяць</div><div class="big">' + money(hands) + '</div></div>'
+    + '<div class="side">' + (kartu ? '<div>на картку <b>' + money(kartu) + '</b></div>' : '') + (avans ? '<div>аванс <b>' + money(avans) + '</b></div>' : '') + '<div>' + (cash < 0 ? 'повернути ' : 'готівкою ') + '<b>' + money(Math.abs(cash)) + '</b></div></div></div>'
+    + '<div class="ps-body">'
+    + (e.hod ? '<div class="ps-h">Відпрацьовано</div><div style="font-size:15px">' + r2(e.hod) + ' год' + (e.norma ? ' при нормі ' + e.norma + ' год' : '') + '</div>' : '')
+    + '<div class="ps-h">Нараховано</div>' + nar.map(x => row(x[0], x[1], x[1] < 0)).join('')
+    + '<div class="ps-tot"><span>Разом нараховано</span><span>' + money(total) + '</span></div>'
+    + (tax >= 0.5 ? '<div class="ps-h">Утримано</div>' + row('Податки', tax, true) : tax <= -0.5 ? '<div class="ps-h">Додатково</div>' + row('Компенсація', -tax) : '')
+    + '<div class="ps-h">Виплачено</div>' + (kartu ? row('На картку', kartu) : '') + (avans ? row('Аванс', avans) : '') + cashRow
+    + '<div class="ps-tot"><span>Разом на руки</span><span>' + money(hands) + '</span></div>'
+    + '<div class="ps-note">Питання щодо розрахунку — до бухгалтерії ТзОВ «ТВК «ВОЛДІ»».</div>'
+    + '</div></div></div></div>';
+  closePayslip();
+  document.body.insertAdjacentHTML('beforeend', html);
+}
+function closePayslip() { const b = document.getElementById('psBg'); if (b) b.remove(); }
+async function savePayslipPng() {
+  const el = document.getElementById('psCard');
+  if (!el || typeof html2canvas !== 'function') { showToast('Не вдалося зберегти — скористайтесь «Друк / PDF»', 'err'); return; }
+  const canvas = await html2canvas(el, {scale: 2, backgroundColor: '#ffffff', useCORS: true});
+  const a = document.createElement('a');
+  const nm = (window._cardEmp && window._cardEmp.name || 'листок').split(' ').slice(0, 2).join('_');
+  a.download = 'Листок_' + nm + '_' + currentMonth + '.png';
+  a.href = canvas.toDataURL('image/png');
+  a.click();
+}
+
+function goBack() { $('cv').style.display='none'; dept ? showList(dept) : showEmpty(); }
+
+// ===== UPLOAD MODAL =====
+function openUpload() {
+  fileData = {dany:null, tab:null, stazh:null, drug:null, _detectedMonth:null};
+  $('importBtn').disabled = true;
+  $('progress').style.display = 'none';
+  const fl=$('filesList'); if(fl) fl.style.display='none';
+  const inner=$('filesListInner'); if(inner) inner.innerHTML='';
+  $('modalBg').style.display = 'flex';
+}
+
+function closeUpload() { $('modalBg').style.display = 'none'; }
+
+
+// File storage
+let fileData = { dany: null, tab: null, stazh: null, drug: null };
+
+function detectMonth(fn) {
+  const n = fn.toLowerCase();
+  const monthMap = {
+    '01':'2026-01','02':'2026-02','03':'2026-03','04':'2026-04',
+    '05':'2026-05','06':'2026-06','07':'2026-07','08':'2026-08',
+    '09':'2026-09','10':'2026-10','11':'2026-11','12':'2026-12',
+    'січ':'2026-01','лют':'2026-02','бер':'2026-03','кві':'2026-04',
+    'тра':'2026-05','чер':'2026-06','лип':'2026-07','сер':'2026-08',
+    'вер':'2026-09','жов':'2026-10','лис':'2026-11','гру':'2026-12',
+  };
+  // Check for _MM_ or _MM. patterns (e.g. _03_, дані_03.xlsx)
+  const numMatch = n.match(/[_\-\s](\d{2})[_\-\.\s]/);
+  if (numMatch && monthMap[numMatch[1]]) return monthMap[numMatch[1]];
+  // Check for month name
+  for (const [key, val] of Object.entries(monthMap)) {
+    if (key.length > 2 && n.includes(key)) return val;
+  }
+  return null;
+}
+
+function detectFileType(fn) {
+  const n = fn.toLowerCase();
+  if (n.includes('стаж') || n.includes('stazh')) return 'stazh';
+  if (n.includes('друг') || n.includes('drug')) return 'drug';
+  if (n.includes('табел') || n.includes('tabel')) return 'tab';
+  return 'dany';
+}
+const TYPE_LABELS = {
+  dany:  { icon: '📊', label: 'Дані (Ф1, премії, тонаж)' },
+  tab:   { icon: '📅', label: 'Табель' },
+  stazh: { icon: '📋', label: 'Стаж' },
+  drug:  { icon: '🤝', label: 'Премія за друга' },
+};
+function handleDropAll(e) {
+  e.preventDefault();
+  const zone = document.getElementById('dropAllZone');
+  if (zone) { zone.style.borderColor='var(--bd2)'; zone.style.background='var(--sf2)'; }
+  handleFilesAll(e.dataTransfer.files);
+}
+function handleFilesAll(files) {
+  Array.from(files).forEach(function(f) { loadFileAs(detectFileType(f.name), f); });
+}
+function removeFile(type) {
+  fileData[type] = null;
+  updateFilesList();
+  if (!fileData.dany || !fileData.tab) $('importBtn').disabled = true;
+}
+function loadFileAs(type, file) {
+  // Try to detect month from filename
+  const detectedM = detectMonth(file.name);
+  if (detectedM) fileData._detectedMonth = detectedM;
+  const reader = new FileReader();
+  reader.onload = function(ev) {
+    try {
+      fileData[type] = XLSX.read(new Uint8Array(ev.target.result), {type:'array'});
+      updateFilesList();
+      if (fileData.dany && fileData.tab) $('importBtn').disabled = false;
+    } catch(err) { showToast('Помилка: ' + file.name, 'err'); }
+  };
+  reader.readAsArrayBuffer(file);
+}
+function updateFilesList() {
+  const inner = $('filesListInner'), list = $('filesList');
+  if (!inner || !list) return;
+  const loaded = Object.entries(fileData).filter(function(kv) { return kv[1]; });
+  if (!loaded.length) { list.style.display='none'; return; }
+  list.style.display = '';
+  // Auto-detect month from loaded file names
+  const monthInp = $('monthInput');
+  if (monthInp && fileData._detectedMonth) {
+    monthInp.value = fileData._detectedMonth;
+  }
+  inner.innerHTML = loaded.filter(function(kv) {
+    return kv[0] !== '_detectedMonth';
+  }).map(function(kv) {
+    const t = kv[0];
+    const info = TYPE_LABELS[t] || {icon:'📄', label:t};
+    return '<div style="display:flex;align-items:center;gap:.5rem;padding:5px 0;border-bottom:1px solid var(--bd);font-size:13px">'
+      + '<span>' + info.icon + '</span>'
+      + '<span style="font-weight:600">' + info.label + '</span>'
+      + '<span style="color:var(--gn);margin-left:auto">✓</span>'
+      + '<button onclick="removeFile(\'' + t + '\')" style="border:none;background:none;color:var(--tx3);cursor:pointer;padding:0 4px;font-size:14px">✕</button>'
+      + '</div>';
+  }).join('');
+}
+function processFile(type, file) { loadFileAs(type, file); }
+function handleFile(type, input) { if (input.files[0]) loadFileAs(type, input.files[0]); }
+
+function processFile(type, file) {
+  const nameEl = $(type+'Name'), statusEl = $(type+'Status');
+  if (nameEl) nameEl.textContent = file.name;
+  if (statusEl) { statusEl.textContent = 'Зчитування...'; statusEl.className = 'file-status'; }
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const wb = XLSX.read(new Uint8Array(e.target.result), {type:'array'});
+      fileData[type] = wb;
+      if (statusEl) { statusEl.textContent = '✓ Завантажено'; statusEl.className = 'file-status ok'; }
+      // Enable button if required files present
+      if (fileData.dany && fileData.tab) $('importBtn').disabled = false;
+    } catch(err) {
+      if (statusEl) { statusEl.textContent = '✗ Помилка: '+err.message; statusEl.className = 'file-status err'; }
+    }
+  };
+  reader.readAsArrayBuffer(file);
+}
+
+function gc(ws, row, col) {
+  const cell = ws[XLSX.utils.encode_cell({r:row, c:col})];
+  return cell ? cell.v : null;
+}
+function sfv(v) { if(v===null||v===undefined||v==='') return 0; const s=String(v).trim().replace(/^=/,''); const f=parseFloat(s); return isNaN(f)?0:Math.round(f*100)/100; }
+function cleanName(s) { if(!s) return ''; return String(s).split(',')[0].replace(/\s+\d{6,}\s*$/,'').trim().replace(/'/g,'\u2019'); }
+function normName(s) {
+  return s
+    .replace(/\s*\([^)]*\)\s*/g, ' ')
+    .replace(/[\u2019\u2018\u0060\u00b4']/g, "'")
+    .replace(/\s+/g, ' ')
+    .trim()
+    .toLowerCase();
+}
+// Normalize similar-looking Cyrillic letters (common typos: Ш/Щ, І/И/Й)
+function normNameFuzzy(s) {
+  return normName(s)
+    .replace(/щ/g, 'ш')   // Щатковська → Шатковська
+    .replace(/ї/g, 'і')
+    .replace(/й/g, 'и')
+    .replace(/ія/g, 'я')  // Наталія → Наталя
+    .replace(/іє/g, 'є')  // normalize ie endings
+    .replace(/є/g, 'е');  // Моісєєнко → Моісеєнко
+}
+function matchName(name, map) {
+  if (!name) return null;
+  // 1. Exact match
+  if (map[name]) return map[name];
+  // 2. Normalized match (ignore suffixes)
+  const normN = normName(name);
+  for (const k of Object.keys(map)) {
+    if (normName(k) === normN) return map[k];
+  }
+  // 3. Partial match
+  for (const k of Object.keys(map)) {
+    if (k.includes(name) || name.includes(k)) return map[k];
+    if (normName(k).includes(normN) || normN.includes(normName(k))) return map[k];
+  }
+  // 4. First-two-words fuzzy match (e.g. 'Деміш Наталія' vs 'Деміш Наталя Іванівна')
+  const fuzzyWords = normNameFuzzy(name).split(' ').filter(w=>w.length>1);
+  if (fuzzyWords.length >= 2) {
+    const fuzzyPrefix = fuzzyWords.slice(0,2).join(' ');
+    for (const k of Object.keys(map)) {
+      const kFuzzyWords = normNameFuzzy(k).split(' ').filter(w=>w.length>1);
+      const kFuzzyPrefix = kFuzzyWords.slice(0,2).join(' ');
+      if (fuzzyPrefix === kFuzzyPrefix) return map[k];
+    }
+  }
+  // 5. Fuzzy match (Ш/Щ etc)
+  const fuzzyN = normNameFuzzy(name);
+  for (const k of Object.keys(map)) {
+    if (normNameFuzzy(k) === fuzzyN) return map[k];
+  }
+  return null;
+}
+
+function doImport() {
+  if (!fileData.dany || !fileData.tab) return;
+  const monthKey = $('monthInput').value;
+  if (!monthKey) { showToast('Оберіть місяць', 'err'); return; }
+
+  const fill = $('progressFill'), txt = $('progressText');
+  $('progress').style.display = 'block';
+  $('importBtn').disabled = true;
+
+  // === STEP 1: Parse Ф1 (нараховано) ===
+  txt.textContent = 'Читаємо Ф1...'; fill.style.width = '10%';
+  const f1Map = {}; // name -> f1 amount
+  const wsF1 = fileData.dany.Sheets['нараховано'];
+  if (wsF1) {
+    const range = XLSX.utils.decode_range(wsF1['!ref']);
+    for (let r = 0; r <= range.e.r; r++) {
+      const name = cleanName(gc(wsF1, r, 0));
+      const amt = sfv(gc(wsF1, r, 1));
+      if (name && name.length > 3 && amt > 0) f1Map[name] = amt;
+    }
+  }
+
+  // === STEP 2: Parse премії та доплати ===
+  txt.textContent = 'Читаємо премії...'; fill.style.width = '20%';
+  const doplatyMap = {}; // name -> [{amt, desc}]
+  const wsDop = fileData.dany.Sheets['премії та доплати'];
+  if (wsDop) {
+    const range = XLSX.utils.decode_range(wsDop['!ref']);
+    for (let r = 0; r <= range.e.r; r++) {
+      // Try col0 first (April format), then col1 (March format)
+      const rawName0 = gc(wsDop, r, 0);
+      const rawName1 = gc(wsDop, r, 1);
+      const nameRawDop = (rawName0 && String(rawName0).trim().length > 3) ? rawName0 : rawName1;
+      const name = cleanName(nameRawDop);
+      // Amount: try col1 (if name was col0), else col4
+      let amt, desc;
+      if (rawName0 && String(rawName0).trim().length > 3) {
+        // April format: col0=name, col1=amt, col2=desc
+        amt = sfv(gc(wsDop, r, 1));
+        desc = String(gc(wsDop, r, 2) || '');
+      } else {
+        // New March format: col1=name, col2=amt, col3=desc
+        // Old March format: col1=name, col4=amt, col5=desc
+        const amt2 = sfv(gc(wsDop, r, 2));
+        const amt4 = sfv(gc(wsDop, r, 4));
+        if (amt2 !== 0) {
+          amt = amt2;
+          desc = String(gc(wsDop, r, 3) || '');
+        } else {
+          amt = amt4;
+          desc = String(gc(wsDop, r, 5) || '');
+        }
+      }
+      if (name && name.length > 3 && amt !== 0) {
+        if (!doplatyMap[name]) doplatyMap[name] = [];
+        doplatyMap[name].push({amt, desc});
+      }
+    }
+  }
+
+  // === STEP 2a: Parse Левицька (доплати по окремому аркушу) ===
+  const levytskaMap = {}; // додаткові доплати для Левицької
+  const levSheetName = fileData.dany.SheetNames.find(s => s.toLowerCase() === 'левицька');
+  const wsLev = levSheetName ? fileData.dany.Sheets[levSheetName] : null;
+  if (wsLev) {
+    const range = XLSX.utils.decode_range(wsLev['!ref']);
+    let levTotal = 0;
+    for (let r = 0; r <= range.e.r; r++) {
+      const lbl = String(gc(wsLev,r,1)||gc(wsLev,r,0)||'').toLowerCase();
+      if (lbl.includes('сум') || lbl.includes('разом') || lbl.includes('коментар')) continue;
+      const amt = sfv(gc(wsLev,r,1));
+      if (amt !== 0) levTotal += amt;
+    }
+    if (levTotal !== 0) levytskaMap['Левицька'] = levTotal;
+  }
+
+  // === STEP 2b: Parse поворотні премії ===
+  txt.textContent = 'Читаємо поворотні премії...'; fill.style.width = '22%';
+  const povorMap = {}; // name -> amt
+  // Find поворотні премії sheet (case-insensitive)
+  const povSheetName = fileData.dany.SheetNames.find(s => s.toLowerCase().includes('поворот'));
+  const wsPov = povSheetName ? fileData.dany.Sheets[povSheetName] : null;
+  if (wsPov) {
+    const range = XLSX.utils.decode_range(wsPov['!ref']);
+    for (let r = 0; r <= range.e.r; r++) {
+      // col1=name, col2=amt
+      const nameRaw = gc(wsPov, r, 1);
+      const name = cleanName(nameRaw);
+      if (!name || name.length < 3) continue;
+      const amt = sfv(gc(wsPov, r, 2));
+      if (amt > 0) povorMap[name] = (povorMap[name]||0) + amt;
+    }
+  }
+
+  // === STEP 3: Parse відпускні ===
+  txt.textContent = 'Читаємо відпускні...'; fill.style.width = '25%';
+  const vidpuskMap = {};  // name -> vidpusk amt
+  const likarFssMap = {}; // name -> likar_fss amt
+  const wsVidp = fileData.dany.Sheets['відпускні'];
+  if (wsVidp) {
+    const range = XLSX.utils.decode_range(wsVidp['!ref']);
+    for (let r = 0; r <= range.e.r; r++) {
+      // Try col0 (April format: name in col0) or col1 (March format: name in col1)
+      const rawN0 = gc(wsVidp, r, 0);
+      const rawN1 = gc(wsVidp, r, 1);
+      const nameRaw = (rawN0 && String(rawN0).trim().length > 3) ? rawN0 : rawN1;
+      const name = cleanName(nameRaw);
+      if (!name || name.length < 3) continue;
+      if (rawN0 && String(rawN0).trim().length > 3) {
+        // April format: col0=name, col1=vidpusk
+        const amt = sfv(gc(wsVidp, r, 1));
+        if (amt > 0) vidpuskMap[name] = (vidpuskMap[name]||0) + amt;
+      } else {
+        // March format: col1=name, col2=відпускні, col3=лікарняні ФСС
+        const vidp = sfv(gc(wsVidp, r, 2));
+        const likar = sfv(gc(wsVidp, r, 3));
+        if (vidp > 0) vidpuskMap[name] = (vidpuskMap[name]||0) + vidp;
+        if (likar > 0) likarFssMap[name] = (likarFssMap[name]||0) + likar;
+      }
+    }
+  }
+
+  // === STEP 3.5: Parse аванс з листа 'аванс' ===
+  const avansFileMap = {}; // name -> avans amt from file
+  const wsAvans = fileData.dany.Sheets['аванс'];
+  if (wsAvans) {
+    const rangeAv = XLSX.utils.decode_range(wsAvans['!ref']);
+    for (let r = 3; r <= rangeAv.e.r; r++) { // data starts from row 4 (index 3)
+      const nameRaw = gc(wsAvans, r, 1); // col B (index 1)
+      const amt = sfv(gc(wsAvans, r, 2)); // col C (index 2)
+      const name = cleanName(nameRaw);
+      if (name && name.length > 2 && amt > 0) {
+        avansFileMap[name] = (avansFileMap[name]||0) + amt;
+      }
+    }
+  }
+
+  // === STEP 4: Parse тонаж (план/факт для цеху цукерок) ===
+  txt.textContent = 'Читаємо тонаж...'; fill.style.width = '30%';
+  let tPlan = 0, tFakt = 0, tPct = 0;
+  let vPlan=0, vFakt=0, vZagalna=0, vKryhta=0, vPctCila=0, lvivSales=0;
+  const wsTonn = fileData.dany.Sheets['тонаж'];
+  if (wsTonn) {
+    const range = XLSX.utils.decode_range(wsTonn['!ref']);
+    for (let r = 0; r <= range.e.r; r++) {
+      const b = String(gc(wsTonn,r,1)||'').toLowerCase();
+      if (b.includes('план') || b.includes('ваф') || b.includes('пот') || b.includes('к') && b.length<5) continue;
+      const p = sfv(gc(wsTonn,r,1)), f = sfv(gc(wsTonn,r,2));
+      if (p > 0 && f >= 0) {
+        if (tPlan === 0) { tPlan=p; tFakt=f; tPct=p>0?f/p:0; }
+        else if (vPlan === 0) {
+          vPlan=p; vFakt=f;
+          vZagalna=sfv(gc(wsTonn,r,4)); vKryhta=sfv(gc(wsTonn,r,5));
+          vPctCila = vZagalna>0 ? (vZagalna-vKryhta)/vZagalna*100 : sfv(gc(wsTonn,r,6));
+        }
+      }
+    }
+  }
+
+  // === STEP 5: Parse керівники цехів ===
+  txt.textContent = 'Читаємо премії керівників...'; fill.style.width = '35%';
+  const kerivMap = {}; // name -> {plan_t, fakt_t, pct_plan, prem_tonazh, prem_plan}
+  const wsKer = fileData.dany.Sheets['керівники цехів'];
+  if (wsKer) {
+    const range = XLSX.utils.decode_range(wsKer['!ref']);
+    for (let r = 0; r <= range.e.r; r++) {
+      const name = cleanName(gc(wsKer, r, 3));
+      if (!name || name.length < 3) continue;
+      const num = sfv(gc(wsKer, r, 0));
+      if (num < 1) continue;
+      const plan_t = sfv(gc(wsKer, r, 4));
+      const fakt_t = sfv(gc(wsKer, r, 5));
+      const pct_plan = sfv(gc(wsKer, r, 6));
+      // Find премія до виплати for тонаж (col 13) and план (col 17)
+      // Structure: cols 7-13 = tonazh tiers + result, cols 14-17 = plan tiers + result
+      const prem_tonazh = sfv(gc(wsKer, r, 14));
+      const prem_plan = sfv(gc(wsKer, r, 18));
+      kerivMap[name] = {plan_t, fakt_t, pct_plan, prem_tonazh, prem_plan};
+    }
+  }
+
+  // === STEP 5b: Parse охорона премії ===
+  txt.textContent = 'Читаємо премії охорони...'; fill.style.width = '38%';
+  const okhorMap = {};
+  const okhoraSheetName = fileData.dany.SheetNames.find(s => s.toLowerCase() === 'охорона');
+  const wsOkh = okhoraSheetName ? fileData.dany.Sheets[okhoraSheetName] : null;
+  if (wsOkh) {
+    const range = XLSX.utils.decode_range(wsOkh['!ref']);
+    for (let r = 0; r <= range.e.r; r++) {
+      const name = cleanName(gc(wsOkh, r, 1));
+      if (!name || name.length < 3) continue;
+      const isGychka = name.includes('Гичка');
+      const alkohol = sfv(gc(wsOkh, r, 3));
+      const vyiavl  = sfv(gc(wsOkh, r, 6));
+      const prem_norma  = (alkohol === 0) ? (isGychka ? 1000 : 500) : 0;
+      const prem_vyyavl = (vyiavl  >  0) ? (isGychka ?  500 : 300) : 0;
+      okhorMap[name] = {prem_norma, prem_vyyavl};
+    }
+  }
+
+  // ===  // === STEP 6: Parse стаж ===
+  txt.textContent = 'Читаємо стаж...'; fill.style.width = '40%';
+  const stazhMap = {};
+  if (fileData.stazh) {
+    const wsS = fileData.stazh.Sheets[fileData.stazh.SheetNames[0]];
+    if (wsS) {
+      const range = XLSX.utils.decode_range(wsS['!ref']);
+      for (let r = 0; r <= range.e.r; r++) {
+        const name = cleanName(gc(wsS, r, 0));
+        const years = sfv(gc(wsS, r, 2));
+        if (name && name.length > 3 && years < 100) stazhMap[name] = years;
+      }
+    }
+  }
+
+  // === STEP 7: Parse премія за друга ===
+  txt.textContent = 'Читаємо премію за друга...'; fill.style.width = '45%';
+  const drugMap = {}; // name -> amt (1000)
+  const [mYear, mMonth] = monthKey.split('-').map(Number);
+  const monthNamesUa = ['','січень','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'];
+  const monthNamesUa2 = ['','січні','лютому','березні','квітні','травні','червні','липні','серпні','вересні','жовтні','листопаді','грудні'];
+  const curMonthStr = monthNamesUa[mMonth];   // e.g. "березня"
+  const curMonthStr2 = monthNamesUa2[mMonth]; // e.g. "березні"
+
+  // prevMonth: місяць ЗП = місяць виплати - 1
+  const prevMonth = mMonth === 1 ? 12 : mMonth - 1;
+  const prevMonthStr  = monthNamesUa[prevMonth];
+  const prevMonthStr2 = monthNamesUa2[prevMonth];
+
+  function isDueThisMonth(cellVal) {
+    if (!cellVal) return false;
+    const s = String(cellVal).toLowerCase().trim();
+    if (s === 'nan' || s === '' || s.includes('не платити') || s.includes('звільни')) return false;
+    // Text: "зарплата березня" — пряма назва місяця ЗП
+    if (s.includes(curMonthStr) || s.includes(curMonthStr2)) return true;
+    // Text: "треба заплатити у [місяць]" — місяць виплати = curMonth+1, тому ЗП = curMonth
+    const nextMonth = mMonth === 12 ? 1 : mMonth + 1;
+    const nextMonthStr  = monthNamesUa[nextMonth];
+    const nextMonthStr2 = monthNamesUa2[nextMonth];
+    if ((s.includes('треба') || s.includes('заплатити')) && (s.includes(nextMonthStr) || s.includes(nextMonthStr2))) return true;
+    // Date format: дата виплати 27.MM → ЗП місяця MM-1
+    const dateMatch = s.match(/(\d{1,2})\.(\d{1,2})(?:\.(\d{4}))?/);
+    if (dateMatch) {
+      const payMonth = parseInt(dateMatch[2]);
+      const payYear  = dateMatch[3] ? parseInt(dateMatch[3]) : mYear;
+      // Місяць виплати = mMonth+1, ЗП = mMonth
+      const expectedPayMonth = mMonth === 12 ? 1 : mMonth + 1;
+      if (payMonth === expectedPayMonth && payYear === mYear) return true;
+    }
+    return false;
+  }
+
+  if (fileData.drug) {
+    const wsDrug = fileData.drug.Sheets[fileData.drug.SheetNames[0]];
+    if (wsDrug) {
+      const range = XLSX.utils.decode_range(wsDrug['!ref']);
+      for (let r = 0; r <= range.e.r; r++) {
+        const whoName = cleanName(gc(wsDrug, r, 1)); // col B = who gets paid
+        if (!whoName || whoName.length < 3) continue;
+        // Check cols J (9) and K (10) for payment due this month
+        const colJ = gc(wsDrug, r, 9);
+        const colK = gc(wsDrug, r, 10);
+        const colL = gc(wsDrug, r, 11);
+        // Skip if "не платити" or "звільни" anywhere
+        const allText = [colJ, colK, colL].map(v => String(v||'').toLowerCase()).join(' ');
+        if (allText.includes('не платити') && !allText.includes(curMonthStr)) continue;
+        let due = false;
+        if (isDueThisMonth(colJ)) due = true;
+        if (isDueThisMonth(colK)) due = true;
+        if (due) {
+          if (!drugMap[whoName]) drugMap[whoName] = 0;
+          drugMap[whoName] += 1000;
+        }
+      }
+    }
+  }
+
+  // === STEP 8: Parse табель (hours per person) ===
+  txt.textContent = 'Читаємо табель...'; fill.style.width = '55%';
+  const tabMap = {}; // name -> {hod, norma, vidpusk, likar}
+  let globalNorma = 168; // norma for this month from табель
+  const tabSheets = fileData.tab.SheetNames;
+  tabSheets.forEach(shName => {
+    const ws = fileData.tab.Sheets[shName];
+    if (!ws) return;
+    // Skip auxiliary sheets А and Р
+    if (shName === 'А' || shName === 'Р') return;
+    const range = XLSX.utils.decode_range(ws['!ref'] || 'A1:A1');
+    // Find norma from row 2-3
+    let normaVal = 168;
+    for (let r = 0; r <= 5; r++) {
+      for (let c = 0; c <= 5; c++) {
+        const v = sfv(gc(ws, r, c));
+        if (v >= 100 && v <= 250) { normaVal = v; globalNorma = v; break; }
+      }
+    }
+    // hodCol: col35 or col36 may contain a SUM formula (SheetJS can't evaluate)
+    // So we calculate hod ourselves by summing daily hours (cols 5..34 = F..AJ)
+    // and store it. hodCol=-1 means use auto-sum.
+    let hodCol = -1; // -1 = auto-sum daily cols
+    let vidpuskCol = 37;
+    let likarCol = 38;
+    // Detect vidpuskCol/likarCol: check col37 vs col38 for numeric values
+    {
+      let v37=0, v38=0;
+      for (let r=6; r<=Math.min(40,range.e.r); r++) {
+        if (sfv(gc(ws,r,37))>0) v37++;
+        if (sfv(gc(ws,r,38))>0) v38++;
+      }
+      if (v37===0 && v38>0) { vidpuskCol=38; likarCol=39; }
+    }
+
+   // Detect nameCol: col1 or col2 — names are exactly 3 words (PIB)
+    let nameCol = 1;
+    {
+      let cnt1=0, cnt2=0;
+      const cyrRe = /[Ѐ-ӿ]{3}/;
+      for (let r=6; r<=Math.min(40,range.e.r); r++) {
+        const v1 = String(gc(ws,r,1)||'').split(',')[0].trim();
+        const v2 = String(gc(ws,r,2)||'').split(',')[0].trim();
+        const w1 = v1.split(' ').filter(w=>w.length>0);
+        const w2 = v2.split(' ').filter(w=>w.length>0);
+        if (cyrRe.test(v1) && w1.length===3 && w1.every(w=>w.length>=3)) cnt1++;
+        if (cyrRe.test(v2) && w2.length===3 && w2.every(w=>w.length>=3)) cnt2++;
+      }
+      if (cnt2 > cnt1) nameCol = 2;
+    }
+
+    // Find data rows (row >= 7)
+    let skipRow = -1; // track rows already consumed as second line
+    for (let r = 6; r <= range.e.r; r++) {
+      if (r === skipRow) continue; // skip rows used as second line
+      const nameRaw = String(gc(ws, r, nameCol) || '');
+      if (!nameRaw || nameRaw.length < 3) continue;
+      const name = cleanName(nameRaw);
+      if (!name || name.length < 3) continue;
+      // Skip rows that look like posada/second line (not PIB: need 2+ cyrillic words)
+      const nameWords = name.split(' ').filter(w => w.length >= 2);
+      const cyrTest = /[Ѐ-ӿ]{2}/.test(name);
+      if (!cyrTest || nameWords.length < 2) continue;
+      // hodCol=-1: sum daily hour cells (cols 5..34 = F..AJ) since SUM formula unreadable by SheetJS
+      let hod;
+      let usedNextRow = false;
+      if (hodCol === -1) {
+        let s = 0;
+        for (let c = 4; c <= 35; c++) { const v = sfv(gc(ws, r, c)); if (v > 0 && v <= 24) s += v; }
+   // Check next row — if no PIB name, add its hours (second line of merged cell)
+        {const _n1=String(gc(ws,r+1,1)||"").split(",")[0].trim();
+         const _n2=String(gc(ws,r+1,2)||"").split(",")[0].trim();
+         const _re=/[Ѐ-ӿ]{3}/;
+         const _ok=function(x){var w=x.split(" ").filter(function(w){return w.length>=2;});return w.length>=2&&_re.test(x);};
+         if(!_ok(_n1)&&!_ok(_n2)){
+           var _s2=0;
+           for(var _c=4;_c<=35;_c++){var _v=sfv(gc(ws,r+1,_c));if(_v>0&&_v<=24)_s2+=_v;}
+           if(_s2>0){s+=_s2;skipRow=r+1;}
+         }
+        }
+        hod = Math.round(s * 100) / 100;
+      } else {
+        hod = sfv(gc(ws, r, hodCol));
+      }
+      const vidpusk = sfv(gc(ws, r, vidpuskCol));
+      const likar = sfv(gc(ws, r, likarCol));
+      // Count days with any value > 0
+      let days = 0; for (let _d = 4; _d <= 35; _d++) { if (sfv(gc(ws, r, _d)) > 0) days++; }
+      // Горбач Олександр: табель записує дні (1) замість годин — множимо на 8
+      if (name.includes('Горбач') && name.includes('Олександр')) hod = hod * 8;
+      // Always record if person is in tabель — sum hours if person appears in multiple rows
+      if (nameRaw && nameRaw.length > 2) {
+        if (tabMap[name]) {
+          tabMap[name].hod += hod;
+          tabMap[name].vidpusk += vidpusk;
+          tabMap[name].likar += likar;
+          tabMap[name].days = (tabMap[name].days||0) + days;
+        } else {
+          tabMap[name] = {hod, norma: normaVal, vidpusk, likar, days};
+        }
+      }
+    }
+  });
+
+  // Read lvivSales and lvivPdv from тонаж
+  let lvivPdv = 0;
+  if (wsTonn) {
+    const rangeSales = XLSX.utils.decode_range(wsTonn['!ref']);
+    for (let r = 0; r <= rangeSales.e.r; r++) {
+      const lbl = String(gc(wsTonn,r,1)||gc(wsTonn,r,0)||'').toLowerCase();
+      if (lbl.includes('продаж') && !lbl.includes('пдв')) {
+        lvivSales = sfv(gc(wsTonn,r,2)) || sfv(gc(wsTonn,r,1));
+        if (lbl === String(gc(wsTonn,r,1)||'').toLowerCase()) lvivSales = sfv(gc(wsTonn,r,2));
+      }
+      if (lbl.includes('пдв') || lbl.includes('повернення пдв')) {
+        lvivPdv = sfv(gc(wsTonn,r,2)) || sfv(gc(wsTonn,r,1));
+        if (String(gc(wsTonn,r,1)||'').toLowerCase().includes('пдв')) lvivPdv = sfv(gc(wsTonn,r,2));
+      }
+    }
+  }
+
+  // === STEP 9: Build employees from existing base data + new calculations ===
+  txt.textContent = 'Розраховуємо ЗП...'; fill.style.width = '70%';
+
+  // Use previous month as base, but skip people who are truly absent
+  // (not in нараховано AND not in табель = звільнені або не працюють)
+  // Always use April as base - it has correct lviv/lutsk/rожище flags hardcoded
+  // Other months may have lost flags due to save/reload cycle
+  const MASTER_BASE_KEY = '2026-04';
+  const masterBase = HISTORY[MASTER_BASE_KEY];
+  const prevEmps = (masterBase && masterBase.employees && masterBase.employees.length > 0)
+    ? masterBase.employees
+    : (Object.keys(HISTORY).sort()
+        .map(k => HISTORY[k])
+        .find(h => h && h.employees && h.employees.length > 0) || {employees:[]}).employees;
+
+  // Звільнені / виключені з певного місяця
+  const DISMISSED = [
+    {name: 'Гнинюк Марія',       from: '2026-10'},
+    {name: 'Абрамчук Юрій Петрович',       from: '2026-10'},
+    {name: 'Махновець Катерина Анатоліївна', from: '2026-10'},
+    {name: 'Грачук Наталія',     from: '2026-10'},
+    {name: 'Миронюк Надія',      from: '2026-10'},
+    {name: 'Хмілевська Ірина',   from: '2026-10'},
+  ];
+
+  const baseEmps = prevEmps.filter(e => {
+    if (DISMISSED.some(d => e.name && e.name.includes(d.name) && monthKey >= d.from)) return false;
+    const KNOWN_DEPTS = ['Виробництво','Керівники цехів','Цех цукерок','Цех вафель','Цех глазурі','Логістика','Технічний відділ','Охорона','Львів','Луцьк'];
+    if (!KNOWN_DEPTS.includes(e.dept)) return false;
+    // Include if: has f1 this month OR has hours in табель OR has доплати
+    const hasF1  = matchName(e.name, f1Map)      !== null;
+    const hasTab = matchName(e.name, tabMap)     !== null;
+    const hasDop = matchName(e.name, doplatyMap) !== null;
+    const hasVidp= matchName(e.name, vidpuskMap) !== null;
+    const isRozhyshche = e.rожище === true;
+    const isLviv = e.lviv === true;
+    const isLutsk = e.lutsk === true;
+    return hasF1 || hasTab || hasDop || hasVidp || isRozhyshche || isLviv || isLutsk;
+  });
+
+  // Для поточного місяця — беремо oklad/oklad_obr з data.json (перезаписують квітневі значення)
+  // Якщо в поточному місяці нема окладу — шукаємо в попередніх місяцях (до MASTER_BASE_KEY)
+  const currentMonthBaseMap = {}; window._currentMonthBaseMap = currentMonthBaseMap;
+  const sortedMonths = Object.keys(HISTORY).filter(k => k >= MASTER_BASE_KEY && k <= monthKey).sort();
+  sortedMonths.forEach(mk => {
+    ((HISTORY[mk] || {}).employees || []).forEach(e => {
+      if (e.name && e.oklad) currentMonthBaseMap[e.name] = e;
+    });
+  });
+
+  // Додаємо нових працівників яких нема в квітневій базі
+  // Беремо тільки з місяців ПІСЛЯ квітня (не з квітня!) — щоб не повертати людей яких фільтр прибрав
+  // Перевіряємо проти ВСІХ квітневих імен (до фільтрації) — щоб не повертати звільнених
+  const aprilNames = new Set(prevEmps.map(e => e.name));
+  const baseNames = new Set(baseEmps.map(e => e.name));
+  const sortedMonthsAfterBase = Object.keys(HISTORY).filter(k => k > MASTER_BASE_KEY && k <= monthKey).sort();
+  const newFromCurrentMap = {};
+  sortedMonthsAfterBase.forEach(mk => {
+    ((HISTORY[mk] || {}).employees || []).forEach(e => {
+      if (e.name && e.oklad) newFromCurrentMap[e.name] = e;
+    });
+  });
+  // Нові працівники, заведені в коді (data.json зашифрований). Після «Зберегти на сервер»
+  // запис з data.json має пріоритет над цим списком.
+  const NEW_EMPLOYEES = [
+    {from: '2026-11', name: 'Тунік Тетяна Дмитрівна',       dept: 'Цех цукерок', posada: 'Цукерник',  oform: 'ЦПХ', oklad: 17500, oklad_obr: 18420},
+    {from: '2026-11', name: 'Мурадов Максат Даанатарович', dept: 'Цех цукерок', posada: 'Вантажник', oform: '',    oklad: 17500, oklad_obr: 17500}, // тільки ф2
+  ];
+  NEW_EMPLOYEES.forEach(n => {
+    if (monthKey < n.from || newFromCurrentMap[n.name]) return;
+    const {from, ...e} = n;
+    newFromCurrentMap[n.name] = e;
+  });
+  Object.values(newFromCurrentMap).forEach(e => {
+    // Додаємо тільки якщо НЕ було в квітні взагалі (справді нові, не відфільтровані)
+    if (!e.name || !e.oklad) return;
+    if (aprilNames.has(e.name)) return;
+    if (DISMISSED.some(d => e.name.includes(d.name) && monthKey >= d.from)) return;
+    // Перевіряємо через перші два слова — щоб не дублювати "Фінюк Ірина" і "Фінюк Ірина Василівна"
+    const eWords = e.name.trim().split(/\s+/).slice(0,2).join(' ').toLowerCase();
+    const alreadyIn = [...baseNames].some(n => n.trim().split(/\s+/).slice(0,2).join(' ').toLowerCase() === eWords);
+    if (alreadyIn) return;
+    baseEmps.push(Object.assign({}, e, {_newFromCurrent: true}));
+    baseNames.add(e.name);
+  });
+
+  const allEmps = baseEmps.map(base => {
+    const name = base.name;
+    // Якщо в data.json є oklad для цього місяця — беремо звідти
+    const ghBase = currentMonthBaseMap[name];
+    if (ghBase) {
+      const overrides = {oklad: ghBase.oklad, oklad_obr: ghBase.oklad_obr || ghBase.oklad};
+      if (ghBase.dept) overrides.dept = ghBase.dept;
+      if (ghBase.posada) overrides.posada = ghBase.posada;
+      if (ghBase.lviv_sales_pct != null) overrides.lviv_sales_pct = ghBase.lviv_sales_pct;
+      if (ghBase.lutsk_sumish_fixed != null) overrides.lutsk_sumish_fixed = ghBase.lutsk_sumish_fixed;
+      if (ghBase.lutsk_pryb_fixed != null) overrides.lutsk_pryb_fixed = ghBase.lutsk_pryb_fixed;
+      if (ghBase.lviv_fop_fixed != null) overrides.lviv_fop_fixed = ghBase.lviv_fop_fixed;
+      if (ghBase.mob != null) overrides.mob = ghBase.mob;
+      if (ghBase.stazh_override) { overrides.stazh_override = true; overrides.stazh_years = ghBase.stazh_years || 0; }
+      if (ghBase.no_stazh != null) overrides.no_stazh = ghBase.no_stazh;
+      base = Object.assign({}, base, overrides);
+    }
+    // Оклади з листопада 2026 (мають пріоритет над data.json): чистий оклад + податок = для розрахунку
+    const OKLAD_FIX = [
+      {from: '2026-11', key: 'Єфімова Любов',     oklad: 17500, oklad_obr: 19501},
+      {from: '2026-11', key: 'Регешук Наталія',   oklad: 17500, oklad_obr: 19501},
+      {from: '2026-11', key: 'Романюк Наталія',   oklad: 17000, oklad_obr: 20450},
+      {from: '2026-11', key: 'Ткаченко Оксана',   oklad: 17500, oklad_obr: 19501, posada: 'Цукерник'},
+      {from: '2026-11', key: 'Гичка Леонід',      oklad: 20000, oklad_obr: 26000},
+      {from: '2026-11', key: 'Дейна Тетяна',      oklad: 30000, oklad_obr: 35750},
+    ];
+    for (const fx of OKLAD_FIX) {
+      if (monthKey >= fx.from && name.includes(fx.key)) {
+        base = Object.assign({}, base, {oklad: fx.oklad, oklad_obr: fx.oklad_obr, _okladFix: true}, fx.posada ? {posada: fx.posada} : {});
+        break;
+      }
+    }
+    
+    // Поворотна премія: іде в Ф1, але повернуті податки (23%) йдуть в Ф2
+    const povor = base.lviv_fop_fixed ? 0 : (matchName(name, povorMap) || 0);
+    const povor_tax_refund = Math.round(povor * 0.23 * 100) / 100;
+
+    // Get Ф1 (+ поворотна премія) — ФОП fixed люди не мають Ф1
+    let f1_base = base.lviv_fop_fixed ? 0 : (matchName(name, f1Map) || 0);
+    // нараховано already includes povor — subtract to avoid double-counting before re-adding
+    if (povor > 0 && f1_base > povor) f1_base = Math.round((f1_base - povor) * 100) / 100;
+    const f1 = Math.round((f1_base + povor) * 100) / 100;
+    const taxes = Math.round(f1 * 0.23 * 100) / 100;
+    const kartu = Math.round((f1 - taxes) * 100) / 100;
+
+    // Get hours from табель
+    const tabRaw = matchName(name, tabMap);
+    const baseNorma = base.norma || 168;
+    // If not in tabель but has f1 (worked full month) → use norma as hod
+    const f1ForCheck = matchName(name, f1Map) || 0;
+    // For lviv people: if hod=0 in табель → use globalNorma (fixed salary)
+    // For others: if hod=0 in табель → respect the 0 (genuinely absent)
+    // If not in табель at all → fallback
+    let tab;
+    // Для нових працівників (не з квітневої бази): якщо є в табелі — беремо звідти; інакше з data.json
+    if (base._newFromCurrent && base.hod != null && !tabRaw) {
+      tab = {hod: base.hod, norma: base.norma || globalNorma, vidpusk: base.vidpusk || 0, likar: base.likar_fss || 0};
+    } else if (tabRaw) {
+      if ((base.lviv || base.lutsk) && tabRaw.hod === 0 && tabRaw.vidpusk === 0 && tabRaw.likar === 0) {
+        tab = {hod: globalNorma, norma: globalNorma, vidpusk: 0, likar: 0};
+      } else {
+        tab = tabRaw;
+      }
+    } else {
+      const fallbackHod = (base.lviv || base.lutsk || f1ForCheck > 0) ? globalNorma : 0;
+      tab = {hod: fallbackHod, norma: globalNorma, vidpusk: 0, likar: 0};
+    }
+    const hod = tab.hod;
+    const norma = tab.norma || baseNorma;
+    // normaEff is defined below but we need it here too for pct_normy
+    // so we recalculate inline
+    const _охоронаNorma = monthKey === '2026-06' ? 230 : 192;
+    const _kvalNorma = (name.includes("Качковськ") && monthKey === '2026-09') ? 144 : null;
+    const _normaEff = _kvalNorma ? _kvalNorma
+      : (name.includes("Качковськ") && monthKey !== '2026-09') ? hod
+      : (base.dept === "Охорона" && !name.includes("Смоляк") && !name.includes("Фердолевськ") && !(name.includes("Гичка") && monthKey >= '2026-11')) ? _охоронаNorma
+      : norma;
+    const pct_normy = _normaEff > 0 ? Math.round(hod/_normaEff*100)/100 : 0;
+
+    // Calculate ставка
+    // Підвищення окладів з серпня 2026 (Колки) — тільки чистий оклад
+    const KOLKY_DEPTS = ['Виробництво','Керівники цехів','Цех цукерок','Цех вафель','Цех глазурі','Логістика','Технічний відділ','Охорона'];
+    const SALARY_RAISE_AUG = {15000:17000, 15500:17500, 16000:18000, 16500:18500, 13500:15500};
+    const _okladBase = base.oklad || 0;
+    const _okladTaxFixed = (base.oklad_obr || _okladBase) - _okladBase; // різниця (податок)
+    const _savytska = false; // Савицька тепер oklad=15500 напряму в data.json
+    const _noRaise = name.includes('Павлов Валентин') || name.includes('Грачук') || name.includes('Шулипа')
+      || name.includes('Білевич') || name.includes('Зінчук Тетяна')
+      || name.includes('Ляхно') || name.includes('Миронюк Ніна') || name.includes('Динісова')
+      || name.includes('Волох') || name.includes('Курдельчук') || name.includes('Шатковська')
+      || name.includes('Андрійчук Людмила') || name.includes('Зінчук Сергій') || name.includes('Каразія')
+      || name.includes('Ковальчук Андрій') || name.includes('Мандзюк') || name.includes('Борщевич')
+      || name.includes('Горбач Жанна') || name.includes('Кушнірчук') || name.includes('Сидорчук Катерина')
+      || name.includes('Гічко') || name.includes('Маркевич') || name.includes('Гаврилюк')
+      || name.includes('Зінчук Святослав') || name.includes('Новак') || name.includes('Сачковський')
+      || name.includes('Снитюк') || name.includes('Попов Андрій')
+      || name.includes('Блажко') || name.includes('Лаценко') || name.includes('Матвійчук')
+      || name.includes('Павлов Сергій') || name.includes('Третяк') || name.includes('Швець')
+      || name.includes('Юрук') || name.includes('Гаврилюк Іван') || name.includes('Дейна')
+      || name.includes('Фінюк') || name.includes('Махновець') || name.includes('Абрамчук')
+      || name.includes('Савицька');
+    const _isRaise = !_noRaise && ((_savytska || (monthKey >= '2026-08' && KOLKY_DEPTS.includes(base.dept))) && SALARY_RAISE_AUG[_okladBase] || (name.includes('Деміш') && monthKey >= '2026-08' && _okladBase === 30000));
+    const _newOklad = (name.includes('Деміш') && monthKey >= '2026-08' && _okladBase === 30000)
+      ? 32000
+      : (_isRaise ? SALARY_RAISE_AUG[_okladBase] : _okladBase);
+    // oklad_obr: якщо оклад підвищився — новий оклад + стара різниця (податок)
+    // але якщо base.oklad_obr вже правильне (напр. Павлов) — беремо його напряму
+    const _okladObrBase = base.oklad_obr || _okladBase;
+    const oklad_obr = _isRaise ? (_newOklad + _okladTaxFixed) : _okladObrBase;
+    // Для відділів з премією за норму — ставка обмежена нормою, надурочні = окрема премія
+    const PREM_NORMA_DEPTS = ['Виробництво','Цех цукерок','Цех вафель','Цех глазурі'];
+    // Виключення: Павлюк не має премії за норму годин
+    const NO_PREM_NORMA = ['Павлюк'];
+    const isPremNormaDept = PREM_NORMA_DEPTS.includes(base.dept)
+      && !NO_PREM_NORMA.some(n => name.includes(n));
+    // Норма годин: Качковський — 136; Охорона (крім Смоляк і Фердолевської) — 192; решта — з табеля
+    let normaEff;
+    if (name.includes('Качковськ') && monthKey === '2026-09') {
+      normaEff = 144; // вересень 2026: норма 144 год (виняток)
+    } else if (name.includes('Качковськ') && monthKey !== '2026-09') {
+      normaEff = hod; // норма = відпрацьовані години
+    } else if (base.dept === 'Охорона' && !name.includes('Смоляк') && !name.includes('Фердолевськ') && !(name.includes('Гичка') && monthKey >= '2026-11')) {
+      normaEff = monthKey === '2026-06' ? 230 : 192;
+    } else {
+      normaEff = norma;
+    }
+    // Львів/Луцьк: фіксований оклад, але якщо є години в табелі — рахуємо пропорційно
+    let stavka;
+    if (base.lviv || base.lutsk) {
+      if (hod > 0) {
+        stavka = Math.round((oklad_obr * hod / normaEff) * 100) / 100;
+      } else {
+        stavka = oklad_obr;
+      }
+    } else {
+      const hodForStavka = isPremNormaDept ? Math.min(hod, normaEff) : hod;
+      stavka = Math.round((oklad_obr * hodForStavka / normaEff) * 100) / 100;
+    }
+
+    // Премія за норму годин (якщо факт > норма)
+    const hodDiff = hod - normaEff;
+    const prem_norma = isPremNormaDept && hodDiff > 0
+      ? Math.round(hodDiff * 110 * 100) / 100 : 0;
+
+    // Get stazh
+    const stazh_years = base.no_stazh ? 0 : (base.stazh_override ? (base.stazh_years || 0) : (matchName(name, stazhMap) !== null ? matchName(name, stazhMap) : (base.stazh_years || 0)));
+    const stazh_prem = hod > 0 ? Math.round(stazh_years) * 150 : 0; // не нараховувати якщо 0 годин
+
+    // Get відпускні та лікарняні ФСС
+    const vidpusk = matchName(name, vidpuskMap) || 0;
+    const likar_fss_from_file = matchName(name, likarFssMap) || 0;
+
+    // Get доплати — збираємо всі збіги (людина може бути під кількома ключами: з (СЮ) і без)
+    const dopList = (() => {
+      const normN = normName(name);
+      const fuzzyN = normNameFuzzy(name);
+      const fWords = normNameFuzzy(name).split(' ').filter(w=>w.length>1);
+      const fPrefix = fWords.length>=2 ? fWords.slice(0,2).join(' ') : null;
+      let merged = [];
+      const seen = new Set();
+      for (const [k, v] of Object.entries(doplatyMap)) {
+        let match = false;
+        if (k === name) match = true;
+        else if (normName(k) === normN) match = true;
+        else if (k.includes(name) || name.includes(k)) match = true;
+        else if (normName(k).includes(normN) || normN.includes(normName(k))) match = true;
+        else if (fPrefix) {
+          const kw = normNameFuzzy(k).split(' ').filter(w=>w.length>1);
+          if (kw.length>=2 && kw.slice(0,2).join(' ')===fPrefix) match = true;
+        }
+        else if (normNameFuzzy(k) === fuzzyN) match = true;
+        if (match) { v.forEach(d => { const key=d.amt+'|'+d.desc; if(!seen.has(key)){seen.add(key);merged.push(d);} }); }
+      }
+      return merged;
+    })();
+    // Левицька - додаткові доплати з окремого аркуша
+    if (name.includes('Левицька')) {
+      const levExtra = levytskaMap['Левицька'] || 0;
+      if (levExtra !== 0) dopList.push({amt: levExtra, desc: 'Додаткові доплати'});
+    }
+    let mob = 0, sumish = 0, inше = 0;
+    dopList.forEach(d => {
+      const desc = d.desc.toLowerCase();
+      if (desc.includes('моб')) mob += d.amt;
+      else if (desc.includes('суміщ') || desc.includes('сумісн')) {
+        // Доплата за суміщення — фіксована сума з файлу (не пропорційно)
+        sumish += d.amt;
+      }
+      else inше += d.amt;
+    });
+
+    // Фіксовані доплати за моб. зв'язок (не залежать від файлу)
+    const FIXED_MOB = {
+      'Динісова': 200, 'Андрійчук Людмила': 100, 'Зінчук Тетяна Миколаївна': 100,
+      'Симонович': 100, 'Новак Олександр': 100, 'Новак Олександр Володимирович': 100, 'Сачковський': 100, 'Третяк': 100, 'Романюк Наталія': 100,
+      'Демянчук Тарас': 220, 'Маркевич Володимир': 100, 'Юрук Галина': 100
+    };
+    for (const [key, amt] of Object.entries(FIXED_MOB)) {
+      if (name.includes(key)) { mob = amt; break; }
+    }
+
+
+    // Фіксовані доплати за суміщення посад (база для пропорційного розрахунку)
+    const FIXED_SUMISH = { 'Андрійчук Людмила': 3000 };
+    for (const [key, base] of Object.entries(FIXED_SUMISH)) {
+      if (name.includes(key)) {
+        sumish = base; // фіксована сума, не залежить від годин
+        break;
+      }
+    }
+
+    // Премія за друга
+    const drug = matchName(name, drugMap) || 0;
+    if (drug > 0) inше += drug;
+    // Save drug separately for display
+    const drugAmt = drug;
+
+    // Керівники цехів - розраховуємо премії по таблиці ставок
+    let prem_tonazh = 0, prem_plan = 0, plan_t = undefined, fakt_t = undefined, pct_plan = undefined;
+    if (base.dept === 'Керівники цехів') {
+      if (name.includes('Романюк') || name.includes('Юрук')) {
+        const pCila = vPctCila;
+        prem_tonazh = pCila<88?0 : pCila<90?1500 : pCila<92?2000 : 2500;
+        const vPlanPct = vPlan>0 ? vFakt/vPlan : 0;
+        prem_plan = vPlanPct<1.0?0 : vPlanPct<1.10?1000 : 2000;
+        plan_t=vPlan; fakt_t=vFakt; pct_plan=vPlanPct;
+      } else {
+        const fTon = tFakt;
+        if (name.includes('Динісова')) {
+          prem_tonazh = fTon<85?0 : fTon<110?3000 : fTon<120?4000 : fTon<130?5000 : fTon<140?6000 : 7000;
+          prem_plan   = tPct<1.0?0 : tPct<1.10?2000 : 4000;
+        } else if (name.includes('Андрійчук')) {
+          prem_tonazh = fTon<85?0 : fTon<110?500 : fTon<120?1000 : fTon<130?1500 : fTon<140?2000 : 2500;
+          prem_plan   = tPct<1.0?0 : tPct<1.10?500 : 1000;
+        } else {
+          // Волох, Курдельчук, Шатковська
+          prem_tonazh = fTon<85?0 : fTon<110?2000 : fTon<120?3000 : fTon<130?4000 : fTon<140?5000 : 6000;
+          prem_plan   = tPct<1.0?0 : tPct<1.10?1500 : 3000;
+        }
+        plan_t=tPlan; fakt_t=tFakt; pct_plan=tPct;
+      }
+    }
+
+    // Охорона — премії
+    let emp_prem_norma = prem_norma; // вже розрахована для цехів
+    let emp_prem_vyyavl = 0;
+    if (base.dept === 'Охорона') {
+      const okh = matchName(name, okhorMap);
+      if (okh) {
+        emp_prem_norma = okh.prem_norma;
+        emp_prem_vyyavl = okh.prem_vyyavl;
+      }
+      // Гичка (начальник охорони) — не в файлі охорони, фіксована премія 1000
+      if (name.includes('Гичка')) emp_prem_norma = 1000;
+    }
+
+    // Нараховано ЗП = ставка + стаж + відпускні + доплати + премії
+    const totalLikar = (tab.likar||0) + likar_fss_from_file;
+    // Львів спеціальні розрахунки
+    let lviv_sales = 0;
+    if (base.lviv_sales_pct && lvivSales > 0) {
+      lviv_sales = Math.round(base.lviv_sales_pct * lvivSales * 100) / 100;
+    }
+    // Петелицький: доплата за пакети документів на експорт (500 грн/пакет)
+    const pakDoc = (HISTORY[monthKey] || {}).pakDoc || 0;
+    let pakDocDopl = 0;
+    if (name.includes('Петелицький Павло') && pakDoc > 0) {
+      pakDocDopl = pakDoc * 500;
+      inше = Math.round((inше + pakDocDopl) * 100) / 100;
+    }
+    const lviv_fop_dopl = base.lviv_fop_dopl || 0;
+    const lviv_fop_pct_bonus = base.lviv_fop_pct ? Math.round(oklad_obr * base.lviv_fop_pct * 100) / 100 : 0;
+    const lviv_shokobum = base.lviv_shokobum || 0;
+    // Луцьк специфічні доплати
+    const lutsk_sumish = base.lutsk_sumish_fixed || 0; // фіксована сума, не пропорційно
+    const lutsk_pryb = base.lutsk_pryb_fixed || 0; // фіксована сума, не пропорційно
+    const lutsk_pdv = (base.lutsk_pdv_pct && lvivPdv > 0) ? Math.round(base.lutsk_pdv_pct * lvivPdv * 100) / 100 : 0;
+
+    let nar_zp;
+    if (base.lviv_fop_fixed) {
+      nar_zp = base.lviv_fop_fixed;
+    } else {
+      // Якщо hod=0 — обнуляємо премії перед розрахунком nar_zp
+    if (hod === 0) { prem_plan = 0; prem_tonazh = 0; }
+    nar_zp = Math.round((stavka + stazh_prem + vidpusk + mob + sumish + inше + prem_tonazh + prem_plan + emp_prem_norma + emp_prem_vyyavl + totalLikar + lviv_sales + lviv_fop_dopl + lviv_fop_pct_bonus + lviv_shokobum + lutsk_sumish + lutsk_pryb + lutsk_pdv) * 100) / 100;
+    }
+    // Гнинюк: гарантовано 20000 на руки → f2 = target - kartu
+    // (handled in f2 calc below)
+
+    // Ф2 = нарах. ЗП - f1_full + відшкодування податків
+    let f2;
+    if (base.rожище) {
+      // Рожище: фіксовано f2=2200
+      f2 = 2200;
+    } else if (base.lviv_fop_fixed) {
+      // ФОП фіксована сума: f2 = фіксована сума
+      f2 = base.lviv_fop_fixed;
+    } else if (base.lutsk_f1_base) {
+      // Деміш: стандартна f2, але якщо f1 > lutsk_f1_base → відшкодування тільки від різниці
+      const f1_excess = Math.max(0, f1_base - base.lutsk_f1_base);
+      const demish_refund = Math.round(f1_excess * 0.23 * 100) / 100;
+      f2 = Math.round((nar_zp - f1_base + demish_refund) * 100) / 100;
+    } else if (base.lutsk_target_hands && monthKey < '2026-08') {
+      // Гнинюк: гарантовано 20000 + стаж на руки = kartu + f2 (до серпня 2026)
+      const target = base.lutsk_target_hands + stazh_prem;
+      const kartu_tmp = Math.round(f1_base * 0.77 * 100) / 100;
+      f2 = Math.round((target - kartu_tmp) * 100) / 100;
+    } else if (base.lviv_povor_f1) {
+      if (name.includes('Тимочко Орест')) {
+        // Тимочко: повертає різницю між карткою і реальною ЗП
+        // f2 = nar_zp - kartu (від'ємне = повернення)
+        const kartu_tmp = Math.round((f1_base + povor) * 0.77 * 100) / 100;
+        f2 = Math.round((nar_zp - kartu_tmp) * 100) / 100;
+      } else {
+        // Монастирська: відшкодовуємо 23% з Ф1 завжди
+        const lviv_tax_refund = Math.round(f1_base * 0.23 * 100) / 100;
+        f2 = Math.round((nar_zp - f1_base + lviv_tax_refund) * 100) / 100;
+      }
+    } else {
+      f2 = Math.round((nar_zp - f1_base - povor + povor_tax_refund) * 100) / 100;
+    }
+
+    const emp = {
+      name: base.name,
+      dept: base.dept,
+      posada: base.posada,
+      oform: base.oform || '',
+      oklad: _newOklad,
+      oklad_obr: oklad_obr,
+      hod, norma: _normaEff, pct_normy,
+      stavka,
+      stazh_years, stazh_prem,
+      // tab.vidpusk = days from табель — ignore, always use money value from відпускні file
+      vidpusk: vidpusk,
+      likar_fss: likar_fss_from_file, // tab.likar = days, ignore
+      mob, sumish, inше,
+      nar_zp, f1, taxes, kartu,
+      zagalna: nar_zp,
+      f2,
+      avans: matchName(name, avansFileMap) || 0,
+      do_vypl: Math.round((f2 - (matchName(name, avansFileMap) || 0)) * 100) / 100,
+    };
+
+    // Нульова підлога для певних людей
+    {
+      const ZERO_FLOOR_NAMES = ['Симонович', 'Гичка'];
+      const isZeroFloor = ZERO_FLOOR_NAMES.some(n => name.includes(n))
+        || (name.includes('Ковальчук') && name.includes('Павло'));
+      if (isZeroFloor && emp.do_vypl < 0) emp.do_vypl = 0;
+      if (isZeroFloor && emp.f2 < 0) emp.f2 = 0; // мінус не рахуємо: ф2 = 0
+      // Сокол — 0 тільки в травні 2026
+      if (name.includes('Сокол') && monthKey === '2026-05') { emp.do_vypl = 0; emp.f2 = 0; }
+      // Горбач Олександр — 0 в червні 2026
+      if (name.includes('Горбач') && name.includes('Олександр') && monthKey === '2026-06') {
+        emp.do_vypl = 0; emp.f2 = 0; emp.nar_zp = 0;
+      }
+    }
+
+    // Гнинюк з вересня 2026: 1000 грн × дні, тільки Ф2
+    if (name.includes('Гнинюк') && monthKey >= '2026-09') {
+      const gnDays = (matchName(name, tabMap) || {days: 0}).days || 0;
+      const gnTotal = gnDays * 1000;
+      emp.nar_zp = gnTotal; emp.zagalna = gnTotal;
+      emp.f1 = 0; emp.taxes = 0; emp.kartu = 0;
+      emp.f2 = gnTotal; emp.do_vypl = gnTotal;
+      emp.stavka = gnTotal;
+      emp.stazh_prem = 0;
+    }
+
+    // Петелицький Павло з листопада 2026: компенсуємо половину податку з Ф1 (без поворотної премії)
+    if (name.includes('Петелицький Павло') && monthKey >= '2026-11' && f1_base > 0) {
+      const halfRefund = Math.round(f1_base * 0.23 / 2 * 100) / 100;
+      emp.tax_refund = halfRefund;
+      emp.f2 = Math.round((emp.f2 + halfRefund) * 100) / 100;
+      emp.do_vypl = Math.round((emp.do_vypl + halfRefund) * 100) / 100;
+    }
+
+    // Дейна з листопада 2026: з загальної суми віднімаємо фіксовано 5750 податку
+    if (name.includes('Дейна') && monthKey >= '2026-11') {
+      const fixedTax = 5750;
+      emp.tax_refund = Math.round((emp.taxes - fixedTax) * 100) / 100; // різниця до реального податку (може бути від'ємна)
+      emp.f2 = Math.round((emp.nar_zp - emp.kartu - fixedTax) * 100) / 100;
+      emp.do_vypl = Math.round((emp.f2 - emp.avans) * 100) / 100;
+    }
+
+    // Смоляк і Фердолевська — фіксована ставка 2200
+    if (name.includes('Смоляк') || name.includes('Фердолевськ')) {
+      emp.nar_zp = 2200; emp.f2 = 2200; emp.do_vypl = 2200;
+      emp.stavka = 2200; emp.f1 = 0; emp.taxes = 0; emp.kartu = 0;
+    }
+
+    // Якщо hod=0 і ЗП = тільки стаж — не платимо
+    if (hod === 0 && Math.abs(emp.nar_zp - (emp.stazh_prem||0)) < 1) {
+      emp.do_vypl = 0;
+    }
+
+    // Хмілевська: загальна ЗП = 25 000 до червня, 28 000 від липня
+    if (name.includes('Хмілевська')) {
+      const fixedTotal = (monthKey >= '2026-07') ? 28000 : 25000;
+      const ratio = _normaEff > 0 ? Math.min(hod / _normaEff, 1) : 0;
+      const fixedNar = Math.round(fixedTotal * ratio);
+      // Штраф — від'ємні доплати з dopList (локальна змінна, вже побудована до цього місця)
+      const shtraf = dopList.filter(d => d.amt < 0).reduce((s,d) => s + d.amt, 0);
+      emp.nar_zp = fixedNar;
+      emp.zagalna = fixedNar;
+      // f1, taxes, kartu залишаються з файлу; штраф відніманти від ф2
+      emp.f2 = Math.round((fixedNar - emp.kartu + shtraf) * 100) / 100;
+      emp.do_vypl = emp.f2;
+    }
+
+
+
+    // Оклад заданий у коді (OKLAD_FIX) — не відновлювати старий при збереженні
+    if (base._okladFix) emp.oklad_fixed = true;
+
+    // Preserve location flags so they survive save/reload cycle
+    if (base.lviv) emp.lviv = true;
+    if (base.lutsk) emp.lutsk = true;
+    if (base.lutsk_sumish_fixed) emp.lutsk_sumish_fixed = base.lutsk_sumish_fixed;
+    if (base.lutsk_pryb_fixed) emp.lutsk_pryb_fixed = base.lutsk_pryb_fixed;
+    if (base.lutsk_f1_base) emp.lutsk_f1_base = base.lutsk_f1_base;
+    if (base.lutsk_target_hands) emp.lutsk_target_hands = base.lutsk_target_hands;
+    if (base.lviv_sales_pct) emp.lviv_sales_pct = base.lviv_sales_pct;
+    if (base.rожище) emp.rожище = true;
+    if (base.lviv_fop_fixed) emp.lviv_fop_fixed = base.lviv_fop_fixed;
+
+    // Save поворотна премія
+    if (povor > 0) emp.povor = povor;
+
+    // Save individual доплати for display
+    if (drugAmt > 0) emp.drug = drugAmt;
+    if (lutsk_sumish > 0) emp.lutsk_sumish = lutsk_sumish;
+    if (lutsk_pryb > 0) emp.lutsk_pryb = lutsk_pryb;
+    if (lutsk_pdv > 0) emp.lutsk_pdv = lutsk_pdv;
+    if (base.lviv_shokobum) emp.lviv_shokobum = base.lviv_shokobum;
+    if (lviv_sales > 0) { emp.lviv_sales = lviv_sales; emp.lviv_sales_base = lvivSales; }
+    if (lviv_fop_pct_bonus > 0) emp.lviv_fop_pct_bonus = lviv_fop_pct_bonus;
+    if (lviv_fop_dopl > 0) emp.lviv_fop_dopl = lviv_fop_dopl;
+    if (pakDocDopl > 0) emp.pakDocDopl = pakDocDopl;
+    emp.dopList = dopList.map(function(d) {
+      return {amt: d.amt, desc: d.desc};
+    });
+
+    // Always set prem_norma
+    emp.prem_norma = emp_prem_norma;
+    if (emp_prem_vyyavl) emp.prem_vyyavl = emp_prem_vyyavl;
+
+    if (prem_tonazh !== undefined) {
+      emp.prem_tonazh = hod > 0 ? prem_tonazh : 0; // не нараховувати якщо 0 годин
+      emp.prem_plan = hod > 0 ? prem_plan : 0; // не нараховувати якщо 0 годин
+      emp.plan_t = plan_t;
+      emp.fakt_t = fakt_t;
+      emp.pct_plan = pct_plan;
+    } else if (tPlan > 0) {
+      // For цех цукерок workers - use global тонаж data (no individual premium, just info)
+      emp.plan_t = tPlan;
+      emp.fakt_t = tFakt;
+      emp.pct_plan = tPct;
+    }
+
+    return emp;
+  });
+
+  fill.style.width = '90%';
+  txt.textContent = 'Збереження...';
+
+  const [year, month] = monthKey.split('-');
+  const monthNames = ['','Січень','Лютий','Березень','Квітень','Травень','Червень','Липень','Серпень','Вересень','Жовтень','Листопад','Грудень'];
+  const label = monthNames[parseInt(month)] + ' ' + year;
+
+  const pakDocVal = parseInt(document.querySelector('input[onchange="updatePakDoc(this.value)"]')?.value || 0) || 0;
+  HISTORY[monthKey] = {label, employees: allEmps, tPlan, tFakt, lvivSales, norma: globalNorma, pakDoc: pakDocVal};
+
+  setTimeout(() => {
+    buildMonthSelector();
+    setMonth(monthKey);
+    closeUpload();
+    // Reset file data
+    fileData = {dany:null, tab:null, stazh:null, drug:null};
+    $('importBtn').disabled = true;
+    showToast('✓ '+label+' розраховано. '+allEmps.length+' працівників.', 'ok');
+    $('progress').style.display = 'none';
+    fill.style.width = '0%';
+  }, 600);
+}
+
+function updateAvans(name, val) {
+  const avans = parseFloat(val) || 0;
+  // Find in current month data
+  const emps = HISTORY[currentMonth] ? HISTORY[currentMonth].employees : [];
+  const emp = emps.find(e => e.name === name);
+  if (!emp) return;
+  emp.avans = avans;
+  // Recalc do_vypl
+  emp.do_vypl = Math.round((emp.f2 - avans) * 100) / 100;
+  // Re-render card
+  showCard(emp);
+}
+
+let zvShowing = false;
+
+function toggleZvedena() {
+  zvShowing = !zvShowing;
+  const btn = $('btnZvedena');
+  if (zvShowing) {
+    btn.classList.add('active');
+    $('empty').style.display='none';
+    $('cv').style.display='none';
+    $('lv').style.display='none';
+    $('zv').style.display='';
+    $('rc').textContent='';
+    // Reset dept filter visually but keep data
+    dept = '';
+    $('ds').value = '';
+    hideDrop();
+    renderZvedena();
+  } else {
+    btn.classList.remove('active');
+    $('zv').style.display='none';
+    showEmpty();
+  }
+}
+
+function renderZvedena() {
+  const emps = HISTORY[currentMonth] ? HISTORY[currentMonth].employees : [];
+  const label = HISTORY[currentMonth] ? HISTORY[currentMonth].label : '';
+  if (!emps.length) { $('zv').innerHTML = '<p style="padding:2rem;color:var(--tx3)">Немає даних для цього місяця</p>'; return; }
+
+  const depts = currentLocation==='kolky' ? KOLKY_DEPTS : currentLocation==='lviv' ? LVIV_DEPTS : LUTSK_DEPTS;
+  const fmt = n => n ? Math.round(n).toLocaleString('uk-UA') + ' ₴' : '—';
+  const fmtH = n => n ? parseFloat(n.toFixed(1)).toLocaleString('uk-UA') : '—';
+
+  let totHod = 0, totF1 = 0, totF2 = 0, totKartu = 0, totTaxes = 0, totNar = 0, totGotivka = 0, totAvans = 0;
+
+  const rows = depts.map((d, idx) => {
+    const de = emps.filter(e => e.dept === d);
+    if (!de.length) return '';
+    const hod = de.reduce((s,e) => s+(e.hod||0), 0);
+    const f1 = de.reduce((s,e) => s+(e.f1||0), 0);
+    const nar = de.reduce((s,e) => s+(e.nar_zp||0), 0);
+    const taxes = de.reduce((s,e) => s+(e.taxes||0), 0);
+    const kartu = de.reduce((s,e) => s+(e.kartu||0), 0);
+    const f2 = de.reduce((s,e) => s+(e.f2||0), 0);
+    const gotivka = de.reduce((s,e) => {
+      const dv = e.do_vypl !== undefined ? e.do_vypl : (e.f2||0);
+      return s + (dv > 0 ? dv : 0); // тільки ті хто отримує, без повернень
+    }, 0);
+    const fop = f1 + f2;
+    const avans = de.reduce((s,e) => s+(e.avans||0), 0);
+    totHod += hod; totF1 += f1; totF2 += f2; totKartu += kartu; totTaxes += taxes; totNar += nar; totGotivka += gotivka; totAvans += avans;
+    return `<tr style="cursor:pointer" onclick="dept='${d}';$('ds').value='${d}';zvShowing=false;$('btnZvedena').classList.remove('active');$('zv').style.display='none';showList('${d}')">
+      <td>${idx+1}</td>
+      <td>${d} <span style="font-size:11px;color:var(--tx3);font-weight:400">(${de.length} ос.)</span></td>
+      <td>${fmtH(hod)}</td>
+      <td class="zv-f1">${Math.round(f1).toLocaleString('uk-UA')} ₴</td>
+      <td class="zv-f2">${Math.round(f2).toLocaleString('uk-UA')} ₴</td>
+      <td>${Math.round(fop).toLocaleString('uk-UA')} ₴</td>
+      <td>${Math.round(kartu).toLocaleString('uk-UA')} ₴</td>
+      <td style="color:var(--rd)">${Math.round(taxes).toLocaleString('uk-UA')} ₴</td>
+      <td style="color:var(--bl)">${Math.round(nar).toLocaleString('uk-UA')} ₴</td>
+      
+    </tr>`;
+  }).join('');
+
+  const totFop = totF1 + totF2;
+
+  $('zv').innerHTML = `
+    <div class="zv-card">
+      <div class="zv-header">
+        <h2>Зведена відомість розрахунку ЗП</h2>
+        <p>ТзОВ ТВК "ВОЛДІ" · ЄДРПОУ 31475712 · ${label} · ${emps.length} працівників</p>
+      </div>
+      <div class="zv-summary">
+        <div class="zv-sc"><div class="zv-sl">Нарах. Ф1 (загалом)</div><div class="zv-sv r">${Math.round(totF1).toLocaleString('uk-UA')} ₴</div></div>
+        <div class="zv-sc"><div class="zv-sl">Податки (23%)</div><div class="zv-sv r">${Math.round(totTaxes).toLocaleString('uk-UA')} ₴</div></div>
+        <div class="zv-sc"><div class="zv-sl">На картки Ф1</div><div class="zv-sv g">${Math.round(totKartu).toLocaleString('uk-UA')} ₴</div></div>
+        <div class="zv-sc"><div class="zv-sl">Нарах. Ф2 (готівка)</div><div class="zv-sv g">${Math.round(totF2).toLocaleString('uk-UA')} ₴</div></div>
+        <div class="zv-sc"><div class="zv-sl">ФОП без ЄСВ</div><div class="zv-sv b">${Math.round(totFop).toLocaleString('uk-UA')} ₴</div></div>
+        <div class="zv-sc"><div class="zv-sl">Нарах. ЗП (разом)</div><div class="zv-sv b">${Math.round(totNar).toLocaleString('uk-UA')} ₴</div></div>
+      </div>
+      ${(()=>{
+        const mon = HISTORY[currentMonth];
+        if (!mon || !mon.tPlan) return '';
+        return '<div style="padding:1rem 1.5rem;border-bottom:1px solid var(--bd)"><div style="font-size:10px;text-transform:uppercase;letter-spacing:.07em;color:var(--tx3);margin-bottom:.75rem;font-weight:600">Виробництво тонажу (цукерки)</div><div style="font-size:16px">План: <b>'+mon.tPlan+' т</b> &nbsp;·&nbsp; Факт: <b>'+mon.tFakt+' т</b>'+(mon.lvivSales?' &nbsp;·&nbsp; Продажі: <b>'+Math.round(mon.lvivSales).toLocaleString('uk-UA')+' ₴</b>':'')+'</div>'+(mon.norma?'<div style="font-size:14px;color:var(--tx3);margin-top:4px">Норма годин місяця: <b>'+mon.norma+' год</b></div>':'')+'</div>';
+      })()}
+      <div class="zv-wrap" style="padding:0 0 1rem">
+        <table class="zv-table">
+          <thead><tr>
+            <th>№</th><th>Відділ</th><th>Годин</th>
+            <th>Нарах. Ф1</th><th>Нарах. Ф2</th><th>ФОП без ЄСВ</th>
+            <th>На картку Ф1</th><th>Податки</th><th>Нарах. ЗП</th>
+
+          </tr></thead>
+          <tbody>${rows}</tbody>
+          <tfoot><tr class="zv-tot">
+            <td></td><td>Сумарно</td>
+            <td>${fmtH(totHod)}</td>
+            <td class="zv-f1">${Math.round(totF1).toLocaleString('uk-UA')} ₴</td>
+            <td class="zv-f2">${Math.round(totF2).toLocaleString('uk-UA')} ₴</td>
+            <td>${Math.round(totFop).toLocaleString('uk-UA')} ₴</td>
+            <td style="color:var(--gn)">${Math.round(totKartu).toLocaleString('uk-UA')} ₴</td>
+            <td style="color:var(--rd)">${Math.round(totTaxes).toLocaleString('uk-UA')} ₴</td>
+            <td style="color:var(--bl)">${Math.round(totNar).toLocaleString('uk-UA')} ₴</td>
+          </tr></tfoot>
+        </table>
+      </div>
+      <div class="gotivka-box">
+        <div>
+          <div class="gb-label">${currentLocation==='lviv' ? 'Необхідна готівка у Львові' : currentLocation==='lutsk' ? 'Необхідна готівка в Луцьку' : 'Необхідна готівка в Колках'}</div>
+          <div class="gb-val">${Math.round(Math.max(totF2 - totAvans, 0)).toLocaleString('uk-UA')} ₴</div>
+          <div class="gb-sub">Ф2 за мінусом авансів · ${label}</div>
+        </div>
+      </div>
+      <div class="notes-section">
+        <h4>Загальна примітка до місяця</h4>
+        <textarea class="notes-area" id="generalNote" placeholder="Введіть примітку..." onchange="saveNote('general', this.value)">${getNoteData(currentMonth,'general','text')||''}</textarea>
+        <div class="approval-row">
+          ${buildApprovalBtn(currentMonth,'general')}
+        </div>
+      </div>
+      <div class="zv-extra">
+        <div class="zv-block">
+          <h4>Ф1 розбивка</h4>
+          <div class="zv-row"><span class="zl">Ф1 нараховано</span><span class="zr">${Math.round(totF1).toLocaleString('uk-UA')} ₴</span></div>
+          <div class="zv-row"><span class="zl">Податки / відрахування</span><span class="zr" style="color:var(--rd)">${Math.round(totTaxes).toLocaleString('uk-UA')} ₴</span></div>
+          <div class="zv-row"><span class="zl">Ф1 на картку</span><span class="zr" style="color:var(--gn)">${Math.round(totKartu).toLocaleString('uk-UA')} ₴</span></div>
+        </div>
+        <div class="zv-block">
+          <h4>Ф2 розбивка (готівка)</h4>
+          <div class="zv-row"><span class="zl">В-во Ф2 (Колки)</span><span class="zr">${Math.round(totF2).toLocaleString('uk-UA')} ₴</span></div>
+          <div class="zv-row"><span class="zl">Луцьк штат Ф2</span><span class="zr" style="color:var(--tx3)">—</span></div>
+          <div class="zv-row"><span class="zl">Львів Ф2</span><span class="zr" style="color:var(--tx3)">—</span></div>
+          <div class="zv-row"><span class="zl">Збут Ф2</span><span class="zr" style="color:var(--tx3)">—</span></div>
+          <div class="zv-row" style="border-top:2px solid var(--bd2);margin-top:4px;padding-top:6px"><span class="zl" style="font-weight:700">ВСЬОГО ФОП</span><span class="zr" style="color:var(--bl);font-size:15px">${Math.round(totFop).toLocaleString('uk-UA')} ₴</span></div>
+        </div>
+      </div>
+    </div>`;
+}
+
+// ===== NOTES & APPROVAL =====
+const DIRECTOR_PASS = '1975';
+
+function getNotes() {
+  try { return JSON.parse(localStorage.getItem('zp_notes') || '{}'); } catch(e) { return {}; }
+}
+function saveNotes(data) {
+  try { localStorage.setItem('zp_notes', JSON.stringify(data)); } catch(e) {}
+}
+function getNoteData(month, key, field) {
+  const n = getNotes();
+  return (n[month] && n[month][key] && n[month][key][field]) || '';
+}
+
+function saveNote(key, value) {
+  const n = getNotes();
+  if (!n[currentMonth]) n[currentMonth] = {};
+  if (!n[currentMonth][key]) n[currentMonth][key] = {};
+  n[currentMonth][key].text = value;
+  saveNotes(n);
+}
+
+function buildApprovalBtn(month, key) {
+  const approved = getNoteData(month, key, 'approved');
+  const approvedBy = getNoteData(month, key, 'approvedBy');
+  const approvedAt = getNoteData(month, key, 'approvedAt');
+  if (approved) {
+    return '<span class="approval-stamp">✅ Погоджено · '+approvedBy+' · '+approvedAt+'</span>'
+      +'<button class="btn-unapprove" onclick="unapprove(\'' + key + '\')">Скасувати</button>';
+  }
+  return '<button class="btn-approve" onclick="approveAction(\'' + key + '\')">✓ Погодити</button>'
+    +'<span class="approval-stamp empty" id="stamp_'+key+'">не погоджено</span>';
+}
+
+function approveAction(key) {
+  const pass = prompt('Введіть пароль директора:');
+  if (pass !== DIRECTOR_PASS) { alert('Невірний пароль'); return; }
+  const name = prompt('Ваше ім\'я (для підпису):') || 'Директор';
+  const now = new Date();
+  const dateStr = now.toLocaleDateString('uk-UA') + ' ' + now.toLocaleTimeString('uk-UA', {hour:'2-digit',minute:'2-digit'});
+  const n = getNotes();
+  if (!n[currentMonth]) n[currentMonth] = {};
+  if (!n[currentMonth][key]) n[currentMonth][key] = {};
+  n[currentMonth][key].approved = true;
+  n[currentMonth][key].approvedBy = name;
+  n[currentMonth][key].approvedAt = dateStr;
+  saveNotes(n);
+  renderZvedena();
+}
+
+function unapprove(key) {
+  const pass = prompt('Введіть пароль директора для скасування:');
+  if (pass !== DIRECTOR_PASS) { alert('Невірний пароль'); return; }
+  const n = getNotes();
+  if (n[currentMonth] && n[currentMonth][key]) {
+    delete n[currentMonth][key].approved;
+    delete n[currentMonth][key].approvedBy;
+    delete n[currentMonth][key].approvedAt;
+  }
+  saveNotes(n);
+  renderZvedena();
+}
+
+function saveDeptNote(dept, value) {
+  saveNote('dept_'+dept, value);
+}
+
+
+
+// ===== GITHUB SYNC =====
+let GH_TOKEN = localStorage.getItem('gh_token') || '';
+const GH_USER = 'voldizp';
+const GH_REPO = 'voldi-zp';
+const GH_FILE = 'data.json';
+const GH_API = 'https://api.github.com/repos/' + GH_USER + '/' + GH_REPO + '/contents/' + GH_FILE;
+
+function setupGhToken() {
+  const t = prompt('GitHub token:');
+  if (t) { localStorage.setItem('gh_token', t); GH_TOKEN = t; }
+}
+
+function downloadDeptXlsx() {
+  if (!dept || !HISTORY[currentMonth]) return;
+  const emps = HISTORY[currentMonth].employees.filter(e => e.dept === dept);
+  if (!emps.length) return;
+
+  const mon = HISTORY[currentMonth];
+  const label = mon.label || currentMonth;
+
+  const headers = ['Посада','ПІБ','Оформлення','Год.','% Норми','Оклад','Ставка','Стаж','Надбавка','Пр. Тонаж','Пр. План','Моб.','Доплати','Нарах. ЗП','Нарах. Ф1','Податки','На картку','ЗП Ф2','До виплати'];
+
+  const rows = emps.map(e => {
+    const dv = e.do_vypl !== undefined ? e.do_vypl : (e.f2 || 0);
+    const dops = (e.dopList||[]).reduce((s,d)=>s+(d.amt||0),0) + (e.mob||0) + (e.inше||0);
+    return [
+      e.posada||'',
+      e.name||'',
+      e.oform||'',
+      e.hod||0,
+      Math.round((e.pct_normy||0)*100)+'%',
+      e.oklad||0,
+      Math.round(e.stavka||0),
+      e.stazh_years||0,
+      Math.round(e.stazh_prem||0),
+      Math.round(e.prem_tonazh||0),
+      Math.round(e.prem_plan||0),
+      Math.round(e.mob||0),
+      Math.round(dops),
+      Math.round(e.nar_zp||0),
+      Math.round(e.f1||0),
+      Math.round(e.taxes||0),
+      Math.round(e.kartu||0),
+      Math.round(e.f2||0),
+      Math.round(dv)
+    ];
+  });
+
+  // Totals row
+  const numCols = [3,5,6,7,8,9,10,11,12,13,14,15,16,17,18];
+  const totals = headers.map((_,i) => {
+    if (i===0) return 'РАЗОМ';
+    if (i===1||i===2||i===4) return '';
+    if (numCols.includes(i)) return rows.reduce((s,r)=>s+(parseFloat(r[i])||0),0);
+    return '';
+  });
+
+  const wsData = [headers, ...rows, totals];
+  const ws = XLSX.utils.aoa_to_sheet(wsData);
+
+  // Column widths
+  ws['!cols'] = [14,28,8,6,8,10,10,6,10,10,10,8,10,12,12,10,12,10,12].map(w=>({wch:w}));
+
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, dept);
+  XLSX.writeFile(wb, dept+'_'+label+'.xlsx');
+}
+
+// ===== ШИФРУВАННЯ ДАНИХ =====
+// data.json зберігається як {"enc":"v1","kdf":"PBKDF2-SHA256","iter":N,"salt":b64,"iv":b64,"ct":b64}
+// Ключ AES-GCM 256 виводиться з пароля через PBKDF2; пароль ніде не зберігається.
+const ENC_ITER = 600000;
+let _encKey = null, _encSalt = null, _dataLoaded = false;
+const _b64e = buf => { const b = new Uint8Array(buf); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); return btoa(s); };
+const _b64d = str => Uint8Array.from(atob(str), c => c.charCodeAt(0));
+async function deriveKey(password, salt, iter) {
+  const base = await crypto.subtle.importKey('raw', new TextEncoder().encode(password), 'PBKDF2', false, ['deriveKey']);
+  return crypto.subtle.deriveKey({name: 'PBKDF2', hash: 'SHA-256', salt, iterations: iter}, base, {name: 'AES-GCM', length: 256}, false, ['encrypt', 'decrypt']);
+}
+async function encryptData(obj) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const ct = await crypto.subtle.encrypt({name: 'AES-GCM', iv}, _encKey, new TextEncoder().encode(JSON.stringify(obj)));
+  return {enc: 'v1', kdf: 'PBKDF2-SHA256', iter: ENC_ITER, salt: _b64e(_encSalt), iv: _b64e(iv), ct: _b64e(ct)};
+}
+async function decryptData(env, password) {
+  const salt = _b64d(env.salt);
+  const key = await deriveKey(password, salt, env.iter || ENC_ITER);
+  const pt = await crypto.subtle.decrypt({name: 'AES-GCM', iv: _b64d(env.iv)}, key, _b64d(env.ct));
+  _encKey = key; _encSalt = salt;
+  return JSON.parse(new TextDecoder().decode(pt));
+}
+async function setNewPassword(password) {
+  _encSalt = crypto.getRandomValues(new Uint8Array(16));
+  _encKey = await deriveKey(password, _encSalt, ENC_ITER);
+}
+
+function lockModal(title, text, fields, btnText, onSubmit) {
+  const old = document.getElementById('lockBg'); if (old) old.remove();
+  const bg = document.createElement('div');
+  bg.id = 'lockBg'; bg.className = 'modal-bg'; bg.style.background = 'var(--ac)';
+  bg.innerHTML = '<div class="modal" style="max-width:380px"><h2>' + title + '</h2>'
+    + '<p style="font-size:13px;color:var(--tx2);margin-bottom:1rem;line-height:1.5">' + text + '</p>'
+    + fields.map((f, i) => '<input type="password" id="lockIn' + i + '" placeholder="' + f + '" autocomplete="' + (fields.length > 1 ? 'new-password' : 'current-password') + '" style="width:100%;height:38px;font-size:14px;padding:0 12px;border:1.5px solid var(--bd2);border-radius:var(--rs);margin-bottom:8px;outline:none">').join('')
+    + '<div id="lockErr" style="font-size:12px;color:var(--rd);min-height:16px"></div>'
+    + '<div class="modal-btns"><button class="btn-import" id="lockBtn">' + btnText + '</button></div></div>';
+  document.body.appendChild(bg);
+  const inputs = fields.map((_, i) => document.getElementById('lockIn' + i));
+  const btn = document.getElementById('lockBtn'), err = document.getElementById('lockErr');
+  const go = async () => {
+    err.textContent = ''; btn.disabled = true; const t = btn.textContent; btn.textContent = 'Зачекайте…';
+    try { const msg = await onSubmit(inputs.map(x => x.value)); if (msg) err.textContent = msg; else bg.remove(); }
+    catch (e) { err.textContent = 'Помилка: ' + e.message; }
+    btn.disabled = false; btn.textContent = t;
+  };
+  btn.onclick = go;
+  inputs.forEach(x => x.addEventListener('keydown', ev => { if (ev.key === 'Enter') go(); }));
+  inputs[0].focus();
+}
+
+function applyData(data) {
+  const ghMonths = data.months || {};
+  Object.keys(ghMonths).forEach(k => {
+    if ((ghMonths[k].employees || []).length > 0) HISTORY[k] = ghMonths[k];
+  });
+  if (data.currentMonth && HISTORY[data.currentMonth]) currentMonth = data.currentMonth;
+  if (data.notes) {
+    const merged = Object.assign({}, getNotes(), data.notes);
+    localStorage.setItem('zp_notes', JSON.stringify(merged));
+  }
+  _dataLoaded = true;
+  try { buildMonthSelector(); } catch(e) { console.error(e); }
+  try { setMonth(currentMonth); } catch(e) { console.error(e); }
+  showToast('Дані завантажено ✓', 'ok');
+}
+
+async function fetchDataFile() {
+  // З токеном читаємо через API (без кешу), інакше через raw
+  if (GH_TOKEN) {
+    try {
+      const r = await fetch(GH_API + '?t=' + Date.now(), {headers: {'Authorization': 'token ' + GH_TOKEN, 'Accept': 'application/vnd.github.raw+json'}, cache: 'no-store'});
+      if (r.ok) return await r.json();
+    } catch(e) {}
+  }
+  const r = await fetch('https://raw.githubusercontent.com/' + GH_USER + '/' + GH_REPO + '/main/' + GH_FILE + '?t=' + Date.now(), {cache: 'no-store'});
+  if (!r.ok) throw new Error('HTTP ' + r.status);
+  return await r.json();
+}
+
+async function loadFromGithub() {
+  let file;
+  try { file = await fetchDataFile(); }
+  catch(e) { console.error('GitHub load error:', e); lockModal('Немає звʼязку', 'Не вдалося завантажити дані. Перевірте інтернет і оновіть сторінку.', [], 'Оновити', async () => { location.reload(); }); return; }
+
+  if (file && file.enc) {
+    lockModal('ЗП Калькулятор', 'Введіть пароль для доступу до даних.', ['Пароль'], 'Увійти', async ([pw]) => {
+      if (!pw) return 'Введіть пароль';
+      let data;
+      try { data = await decryptData(file, pw); } catch(e) { return 'Невірний пароль'; }
+      applyData(data);
+    });
+    return;
+  }
+
+  // Перехідний режим: дані ще не зашифровані
+  applyData(file);
+  if (GH_TOKEN) {
+    lockModal('Захист даних', 'Дані на сервері зараз не зашифровані. Придумайте пароль: ним будуть зашифровані всі дані, і його треба буде вводити при кожному відкритті сайту. Пароль не зберігається ніде, тому відновити його неможливо.',
+      ['Новий пароль (мінімум 10 символів)', 'Повторіть пароль'], 'Зашифрувати і зберегти', async ([a, b]) => {
+        if (a.length < 10) return 'Пароль має бути не коротшим за 10 символів';
+        if (a !== b) return 'Паролі не збігаються';
+        await setNewPassword(a);
+        const ok = await saveToGithub(true);
+        if (!ok) { _encKey = null; return 'Не вдалося зберегти. Перевірте токен GitHub.'; }
+      });
+  }
+}
+
+async function changeDataPassword() {
+  if (!_dataLoaded) { showToast('Спершу увійдіть', 'err'); return; }
+  if (!GH_TOKEN) { showToast('Потрібен токен GitHub (кнопка 🔑)', 'err'); return; }
+  lockModal('Новий пароль', 'Дані буде перешифровано новим паролем. Старий пароль перестане діяти. Повідомте новий пароль усім, хто користується сайтом.',
+    ['Новий пароль (мінімум 10 символів)', 'Повторіть пароль'], 'Змінити пароль', async ([a, b]) => {
+      if (a.length < 10) return 'Пароль має бути не коротшим за 10 символів';
+      if (a !== b) return 'Паролі не збігаються';
+      const prevKey = _encKey, prevSalt = _encSalt;
+      await setNewPassword(a);
+      const ok = await saveToGithub(true);
+      if (!ok) { _encKey = prevKey; _encSalt = prevSalt; return 'Не вдалося зберегти. Пароль не змінено.'; }
+    });
+  const bg = document.getElementById('lockBg');
+  if (bg) { bg.style.background = ''; const btns = bg.querySelector('.modal-btns'); const c = document.createElement('button'); c.className = 'btn-cancel'; c.textContent = 'Скасувати'; c.onclick = () => bg.remove(); btns.prepend(c); }
+}
+
+function exportDecrypted() {
+  if (!_dataLoaded) { showToast('Спершу увійдіть', 'err'); return; }
+  if (!confirm('Файл буде НЕзашифрований і міститиме зарплати всіх працівників. Не пересилайте його без потреби і видаліть після використання. Продовжити?')) return;
+  const data = { months: HISTORY, currentMonth, notes: getNotes() };
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(data)], {type: 'application/json'}));
+  a.download = 'data_decrypted_' + currentMonth + '.json';
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+}
+
+async function saveToGithub(silentNoKey) {
+  if (!_dataLoaded) { showToast('Спершу увійдіть і завантажте дані', 'err'); return false; }
+  if (!_encKey) { showToast('Дані ще не зашифровані — оновіть сторінку і задайте пароль', 'err'); return false; }
+  try {
+    const empCount = HISTORY[currentMonth] && HISTORY[currentMonth].employees ? HISTORY[currentMonth].employees.length : 0;
+    if (empCount === 0) { showToast('Немає даних!', 'err'); return false; }
+    showToast('Збереження ' + empCount + ' працівників...', '');
+    console.log('Saving:', currentMonth, 'employees:', empCount, 'months:', Object.keys(HISTORY));
+    let sha = '';
+    try {
+      const r = await fetch(GH_API, {headers: {'Authorization': 'token ' + GH_TOKEN}});
+      if (r.ok) { const j = await r.json(); sha = j.sha; }
+    } catch(e) {}
+    // Перед збереженням відновлюємо oklad/oklad_obr з оригінального data.json
+    // щоб не перезаписати правильні значення розрахованими зі старої бази
+    const saveHistory = JSON.parse(JSON.stringify(HISTORY));
+    if (saveHistory[currentMonth] && saveHistory[currentMonth].employees) {
+      saveHistory[currentMonth].employees.forEach(emp => {
+        const orig = (window._currentMonthBaseMap || {})[emp.name];
+        if (orig && orig.oklad && !emp.oklad_fixed) {
+          emp.oklad = orig.oklad;
+          emp.oklad_obr = orig.oklad_obr || orig.oklad;
+        }
+        if (orig && orig.stazh_override) {
+          emp.stazh_override = true;
+          emp.stazh_years = orig.stazh_years || 0;
+        }
+        if (orig && orig.lviv_fop_fixed) {
+          emp.lviv_fop_fixed = orig.lviv_fop_fixed;
+        }
+      });
+    }
+    const data = { months: saveHistory, currentMonth, notes: getNotes() };
+    const env = await encryptData(data);
+    const content = btoa(JSON.stringify(env));
+    const body = { message: 'Update ' + currentMonth, content, ...(sha ? {sha} : {}) };
+    const r = await fetch(GH_API, {
+      method: 'PUT',
+      headers: {'Authorization': 'token ' + GH_TOKEN, 'Content-Type': 'application/json'},
+      body: JSON.stringify(body)
+    });
+    if (r.ok) { showToast('Збережено (зашифровано) ✓', 'ok'); return true; }
+    else { const err = await r.json(); showToast('Помилка: ' + (err.message || r.status), 'err'); return false; }
+  } catch(e) { showToast('Помилка: ' + e.message, 'err'); return false; }
+}
+
+loadFromGithub();
+
+</script>
+</body>
+</html>
