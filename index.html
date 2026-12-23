@@ -303,7 +303,7 @@ function showList(d) {
     return s + (dv > 0 ? dv : 0);
   }, 0);
   const tZagalna = emps.reduce((s,e) => {
-    return s + (e.kartu||0) + Math.max(e.f2||0, 0);
+    return s + (e.kartu||0) + (e.f2||0);
   }, 0);
 
   // Detect columns present in this dept
@@ -371,7 +371,7 @@ function showList(d) {
       + '<td class="sep '+(e.f2<0?'neg':e.f2>0?'pos':'mut')+'">'+Math.round(e.f2||0).toLocaleString('uk-UA')+'</td>';
     if (hasAvans) td += '<td style="color:var(--or)">'+(e.avans>0?Math.round(e.avans).toLocaleString('uk-UA'):'—')+'</td>';
     td += '<td class="'+(dv<0?'neg':dv>0?'pos':'mut')+'">'+Math.round(dv).toLocaleString('uk-UA')+'</td>'
-      + '<td class="sep" style="font-weight:600">'+Math.round((e.kartu||0)+Math.max(e.f2||0,0)).toLocaleString('uk-UA')+'</td>'
+      + '<td class="sep" style="font-weight:600">'+Math.round((e.kartu||0)+(e.f2||0)).toLocaleString('uk-UA')+'</td>'
       + '</tr>';
     return td;
   }).join('');
@@ -579,8 +579,8 @@ function doShowCard(e) {
     +'<div class="sums">'
     +'<div class="sc"><div class="sl">Нараховано ЗП</div><div class="sv b">'+(e.nar_zp?Math.round(e.nar_zp).toLocaleString('uk-UA')+' ₴':'—')+'</div><div class="ss">загальна сума</div></div>'
     +'<div class="sc"><div class="sl">На картку Ф1</div><div class="sv g">'+(e.kartu>0?Math.round(e.kartu).toLocaleString('uk-UA')+' ₴':'—')+'</div><div class="ss">безготівково</div></div>'
-    +(e.taxes>0?'<div class="sc"><div class="sl">Податки</div><div class="sv r">− '+Math.round(e.taxes-(e.povor||0)*0.23).toLocaleString('uk-UA')+' ₴</div><div class="ss">фактично</div></div>':'')
-    +'<div class="sc" style="background:var(--acb)"><div class="sl" style="color:var(--act)">ЗП на руки загалом</div><div class="sv g">'+Math.round((e.zagalna||e.nar_zp||0)-(e.taxes||0)+(e.povor||0)*0.23).toLocaleString('uk-UA')+' ₴</div><div class="ss">картка + готівка</div></div>'
+    +(e.taxes>0?'<div class="sc"><div class="sl">Податки</div><div class="sv r">− '+Math.round(e.taxes-(e.povor||0)*0.23-(e.tax_refund||0)).toLocaleString('uk-UA')+' ₴</div><div class="ss">фактично</div></div>':'')
+    +'<div class="sc" style="background:var(--acb)"><div class="sl" style="color:var(--act)">ЗП на руки загалом</div><div class="sv g">'+Math.round((e.zagalna||e.nar_zp||0)-(e.taxes||0)+(e.povor||0)*0.23+(e.tax_refund||0)).toLocaleString('uk-UA')+' ₴</div><div class="ss">картка + готівка</div></div>'
     +'<div class="sc"><div class="sl">Аванс</div><div class="sv" style="color:'+(e.avans>0?'var(--or)':'var(--tx3)')+'">'+(e.avans>0?Math.round(e.avans).toLocaleString('uk-UA')+' ₴':'—')+'</div><div class="ss">'+(e.avans>0?'видано':'')+'</div></div>'
     +'<div class="sc"><div class="sl">Ф2 до виплати готівкою</div><div class="sv '+(dv>0?'g':dv<0?'r':'')+'" title="'+(e.povor&&e.povor>0?'ЗП готівка: '+Math.round(dv-Math.round(e.povor*0.23)).toLocaleString('uk-UA')+' грн | компенсація податків: +'+Math.round(e.povor*0.23).toLocaleString('uk-UA')+' грн':'')+'">'+(dv?Math.round(Math.abs(dv)).toLocaleString('uk-UA')+' ₴':'—')+'</div><div class="ss">'+(dv<0?'⚠ переплата':e.povor&&e.povor>0?'готівка + компенс.':'готівкою')+'</div></div>'
     +'</div>'
@@ -597,6 +597,7 @@ function doShowCard(e) {
     +(e.povor>0?'<div class="row"><span class="rl" style="padding-left:12px;color:var(--tx3)">в т.ч. оклад</span><span class="rv mut">'+Math.round(e.f1-e.povor).toLocaleString('uk-UA')+' ₴</span></div>':'')
     +(e.povor>0?'<div class="row"><span class="rl" style="padding-left:12px;color:var(--tx3)">в т.ч. поворотна премія</span><span class="rv mut">'+Math.round(e.povor).toLocaleString('uk-UA')+' ₴</span></div>':'')
     +'<div class="row"><span class="rl">Податки (23%)</span><span class="rv neg">'+(e.taxes?'− '+Math.round(e.taxes).toLocaleString('uk-UA')+' ₴':'—')+'</span></div>'
+    +(e.tax_refund?'<div class="row"><span class="rl" style="padding-left:12px;color:var(--tx3)">'+(e.tax_refund>0?'компенсація податку':'додатково утримано податку')+'</span><span class="rv '+(e.tax_refund>0?'pos':'neg')+'">'+(e.tax_refund>0?'+':'− ')+Math.round(Math.abs(e.tax_refund)).toLocaleString('uk-UA')+' ₴</span></div>':'')
     +(e.povor>0?'<div class="row"><span class="rl" style="padding-left:12px;color:var(--tx3)">відшкодування податків з премії</span><span class="rv pos">+'+Math.round(e.povor*0.23).toLocaleString('uk-UA')+' ₴</span></div>':'')
     +'<div class="row"><span class="rl">На картку Ф1</span><span class="rv pos">'+(e.kartu>0?Math.round(e.kartu).toLocaleString('uk-UA')+' ₴':'—')+'</span></div>'
     +'<div class="row"><span class="rl">ЗП Ф2 (готівкова частина)</span><span class="rv '+(e.f2>0?'pos':e.f2<0?'neg':'')+'">'+(e.f2!==undefined?Math.round(e.f2).toLocaleString('uk-UA')+' ₴':'—')+(e.f2<0?' ← повернення':'')+'</span></div>'
@@ -1289,6 +1290,21 @@ function doImport() {
       if (ghBase.no_stazh != null) overrides.no_stazh = ghBase.no_stazh;
       base = Object.assign({}, base, overrides);
     }
+    // Оклади з листопада 2026 (мають пріоритет над data.json): чистий оклад + податок = для розрахунку
+    const OKLAD_FIX = [
+      {from: '2026-11', key: 'Єфімова Любов',     oklad: 17500, oklad_obr: 19501},
+      {from: '2026-11', key: 'Регешук Наталія',   oklad: 17500, oklad_obr: 19501},
+      {from: '2026-11', key: 'Романюк Наталія',   oklad: 17000, oklad_obr: 20450},
+      {from: '2026-11', key: 'Ткаченко Оксана',   oklad: 17500, oklad_obr: 19501, posada: 'Цукерник'},
+      {from: '2026-11', key: 'Гичка Леонід',      oklad: 20000, oklad_obr: 26000},
+      {from: '2026-11', key: 'Дейна Тетяна',      oklad: 30000, oklad_obr: 35750},
+    ];
+    for (const fx of OKLAD_FIX) {
+      if (monthKey >= fx.from && name.includes(fx.key)) {
+        base = Object.assign({}, base, {oklad: fx.oklad, oklad_obr: fx.oklad_obr, _okladFix: true}, fx.posada ? {posada: fx.posada} : {});
+        break;
+      }
+    }
     
     // Поворотна премія: іде в Ф1, але повернуті податки (23%) йдуть в Ф2
     const povor = base.lviv_fop_fixed ? 0 : (matchName(name, povorMap) || 0);
@@ -1332,7 +1348,7 @@ function doImport() {
     const _kvalNorma = (name.includes("Качковськ") && monthKey === '2026-09') ? 144 : null;
     const _normaEff = _kvalNorma ? _kvalNorma
       : (name.includes("Качковськ") && monthKey !== '2026-09') ? hod
-      : (base.dept === "Охорона" && !name.includes("Смоляк") && !name.includes("Фердолевськ")) ? _охоронаNorma
+      : (base.dept === "Охорона" && !name.includes("Смоляк") && !name.includes("Фердолевськ") && !(name.includes("Гичка") && monthKey >= '2026-11')) ? _охоронаNorma
       : norma;
     const pct_normy = _normaEff > 0 ? Math.round(hod/_normaEff*100)/100 : 0;
 
@@ -1378,7 +1394,7 @@ function doImport() {
       normaEff = 144; // вересень 2026: норма 144 год (виняток)
     } else if (name.includes('Качковськ') && monthKey !== '2026-09') {
       normaEff = hod; // норма = відпрацьовані години
-    } else if (base.dept === 'Охорона' && !name.includes('Смоляк') && !name.includes('Фердолевськ')) {
+    } else if (base.dept === 'Охорона' && !name.includes('Смоляк') && !name.includes('Фердолевськ') && !(name.includes('Гичка') && monthKey >= '2026-11')) {
       normaEff = monthKey === '2026-06' ? 230 : 192;
     } else {
       normaEff = norma;
@@ -1606,6 +1622,7 @@ function doImport() {
       const isZeroFloor = ZERO_FLOOR_NAMES.some(n => name.includes(n))
         || (name.includes('Ковальчук') && name.includes('Павло'));
       if (isZeroFloor && emp.do_vypl < 0) emp.do_vypl = 0;
+      if (isZeroFloor && emp.f2 < 0) emp.f2 = 0; // мінус не рахуємо: ф2 = 0
       // Сокол — 0 тільки в травні 2026
       if (name.includes('Сокол') && monthKey === '2026-05') { emp.do_vypl = 0; emp.f2 = 0; }
       // Горбач Олександр — 0 в червні 2026
@@ -1623,6 +1640,22 @@ function doImport() {
       emp.f2 = gnTotal; emp.do_vypl = gnTotal;
       emp.stavka = gnTotal;
       emp.stazh_prem = 0;
+    }
+
+    // Петелицький Павло з листопада 2026: компенсуємо половину податку з Ф1 (без поворотної премії)
+    if (name.includes('Петелицький Павло') && monthKey >= '2026-11' && f1_base > 0) {
+      const halfRefund = Math.round(f1_base * 0.23 / 2 * 100) / 100;
+      emp.tax_refund = halfRefund;
+      emp.f2 = Math.round((emp.f2 + halfRefund) * 100) / 100;
+      emp.do_vypl = Math.round((emp.do_vypl + halfRefund) * 100) / 100;
+    }
+
+    // Дейна з листопада 2026: з загальної суми віднімаємо фіксовано 5750 податку
+    if (name.includes('Дейна') && monthKey >= '2026-11') {
+      const fixedTax = 5750;
+      emp.tax_refund = Math.round((emp.taxes - fixedTax) * 100) / 100; // різниця до реального податку (може бути від'ємна)
+      emp.f2 = Math.round((emp.nar_zp - emp.kartu - fixedTax) * 100) / 100;
+      emp.do_vypl = Math.round((emp.f2 - emp.avans) * 100) / 100;
     }
 
     // Смоляк і Фердолевська — фіксована ставка 2200
@@ -1651,6 +1684,9 @@ function doImport() {
     }
 
 
+
+    // Оклад заданий у коді (OKLAD_FIX) — не відновлювати старий при збереженні
+    if (base._okladFix) emp.oklad_fixed = true;
 
     // Preserve location flags so they survive save/reload cycle
     if (base.lviv) emp.lviv = true;
@@ -2167,7 +2203,7 @@ async function saveToGithub(silentNoKey) {
     if (saveHistory[currentMonth] && saveHistory[currentMonth].employees) {
       saveHistory[currentMonth].employees.forEach(emp => {
         const orig = (window._currentMonthBaseMap || {})[emp.name];
-        if (orig && orig.oklad) {
+        if (orig && orig.oklad && !emp.oklad_fixed) {
           emp.oklad = orig.oklad;
           emp.oklad_obr = orig.oklad_obr || orig.oklad;
         }
