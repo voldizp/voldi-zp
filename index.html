@@ -755,7 +755,8 @@ function normNameFuzzy(s) {
     .replace(/ї/g, 'і')
     .replace(/й/g, 'и')
     .replace(/ія/g, 'я')  // Наталія → Наталя
-    .replace(/іє/g, 'є'); // normalize ie endings
+    .replace(/іє/g, 'є')  // normalize ie endings
+    .replace(/є/g, 'е');  // Моісєєнко → Моісеєнко
 }
 function matchName(name, map) {
   if (!name) return null;
